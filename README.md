@@ -25,7 +25,7 @@
 | 23「提问」联网深入讲解 | Claude Opus 5.5，高档 | `work/app/lib/guide.mjs` |
 | 24 策划案 | Claude Opus 5.5，高档 | `work/app/lib/activities.mjs` |
 | 24 写邀请、润色 | Claude Opus 5.5，中档 | `work/app/lib/activities.mjs` |
-| 22 公开画室「拟邀请」（访客用） | GPT-6.3 Astra，用本机 Codex 拟稿；拟不出来就换成事先写好的邀请，并在页面上注明。**不走 Claude**，原因见下 | `work/web/desktop/public-studio.mjs` |
+| 22 公开画室「拟邀请」（访客用） | Claude Opus 5.5，中档，由本人电脑上的画室调用；每天最多 200 次。Claude 出错、用不了或到上限时，换成事先写好的邀请，并在页面上注明。设了 `JIANGAN_INVITE_ENGINE=codex`，或本机没设密钥时，仍用 GPT-6.3 Astra（本机 Codex）拟稿 | `work/web/desktop/public-studio.mjs`、`words.mjs` |
 | 22「画一张」在线画图 | GPT-6.3 Astra，高推理，用本机 Codex 已登录的 ChatGPT 账户里的绘图功能 | `work/app/lib/chatgpt.mjs` |
 | 25「在线复核」 | GPT-6.3 Astra 看图，同上 | `work/app/lib/chatgpt.mjs` |
 | 25 找图上的标识 | 本机文字识别（PaddleOCR 模型），不联网 | `work/app/lib/vision.mjs` |
@@ -36,9 +36,9 @@
 
 本项目没有用豆包或 DeepSeek。
 
-**谁能用到 Claude**：只有本人在自己电脑上、用自己账号发起的生成才走 Claude，也就是上表的讲解、策划、写邀请三项。访客用的功能（拟邀请、报名等）一律不走 Claude，因为访客在中国大陆，Anthropic 的支持地区条款不允许给这些用户提供 Claude。
+**谁能用到 Claude**：比赛期间，这些网站只有本人（德国）和评委（台湾）在用，两地都在 Anthropic 的支持地区。所以本人发起的讲解、策划、写邀请，加上访客用的「拟邀请」，这四项都走 Claude。以后如果有中国大陆的使用者，要设 `JIANGAN_INVITE_ENGINE=codex`，把拟邀请关回 Codex。报名、签到这些功能不调任何模型。
 
-**上线情况**：上面写着 Claude Opus 5.5 的三项，都只在本机改好，**还没上线**。线上 1.5.13 版的在线文字现在仍然用 GPT-6.3 Astra。画图和看图复核按项目规则固定用 GPT-6.3 Astra。
+**上线情况**：上面写着 Claude Opus 5.5 的四项，都只在本机改好，**还没上线**。线上 1.5.13 版的在线文字现在仍然用 GPT-6.3 Astra。画图和看图复核按项目规则固定用 GPT-6.3 Astra。
 
 ### Opus 5.5 是怎么接的
 
@@ -51,7 +51,7 @@
 - 国内服务器连不上 Anthropic，所以网站上的文字请求会转到本人电脑上的连接程序（`work/web/connector/link.mjs`），由那台电脑去调用。
 - 检查能不能用时，只查一下型号信息，不花钱。
 - 用不了时直接用中文说原因（没设密钥、密钥无效、额度用完、超时、服务忙、断网），本地内容照常能用，不换别的模型顶替。
-- 「拟邀请」另写了一套 Claude 写法和每天 200 次的上限，留作备用，默认关着（`work/web/desktop/words.mjs`）；访客在中国大陆时不能打开。
+- 「拟邀请」走 Claude 时用中档，每天最多 200 次（按北京时间零点归零，可用 `JIANGAN_INVITE_DAILY` 改）。次数记在本机，画室重启也不清零；不占画图额度。本机设了密钥就默认打开，设 `JIANGAN_INVITE_ENGINE=codex` 可以关掉（`work/web/desktop/words.mjs`）。
 - 调用都集中在 `work/app/lib/claude.mjs`。
 
 ## 思考思路

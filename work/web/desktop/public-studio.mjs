@@ -1,7 +1,7 @@
 // 公开的是江岸画册的款式选择。本机只创作自己程序里已写好的画题。
-// 同桌邀请仅收画题和语气编号；与新绘共用现有额度，不接收公众自由指令。
-// 访客功能不走 Claude（D-034，Anthropic 支持地区条款）：默认用原 Codex 拟稿。Claude 写法只在显式设
-// JIANGAN_INVITE_ENGINE=claude 时启用，不占绘图额度、计每日次数，访客在中国大陆时不得打开。
+// 同桌邀请仅收画题和语气编号，不接收公众自由指令。本机设了 Claude 密钥时改走 Claude Opus 5.5（D-032），
+// 不占绘图额度，只计每日次数；Claude 不可用或到上限时网页用预写邀请。没设密钥时仍与新绘共用 Codex 额度。
+// 使用者只有本人和台湾评委（D-034）；若有中国大陆的使用者，设 JIANGAN_INVITE_ENGINE=codex 关掉 Claude。
 // 本人已授权手机的创作意向另验逐幅签名，计入同一份额度。
 import {setTimeout as delay} from 'node:timers/promises'
 import {inspectAccount,readAllowance,requestModel,identity as model} from '../../app/lib/chatgpt.mjs'
@@ -159,7 +159,9 @@ export async function makePress({identity,url=site,inspect=inspectAccount,measur
     if(viaClaude&&wordsNow!=='ready'&&clock()-wordsRefresh>30000)await checkWords()
     if(ended)break
     request=new AbortController()
-    const result=await send('edition',{open:!verifying&&state==='ready',quick,invitations:1,state},'',request.signal)
+    // 邀请文字另报开关：新网站据此单独派邀请，旧网站不认这两项，仍跟绘图同开同关。
+    const result=await send('edition',{open:!verifying&&state==='ready',quick,invitations:1,state,
+     ...viaClaude?{words:wordsNow==='ready',wordsState:wordsNow}:{}},'',request.signal)
     if(ended)break
     if(request.signal.aborted){quick=true;continue}
     request=null;online=true;starting=false;quick=false;backoff=1300

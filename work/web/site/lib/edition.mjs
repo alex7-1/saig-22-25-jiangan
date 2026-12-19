@@ -52,10 +52,12 @@ export function openStudio(app,{root,clock,shelves}){
  }
  shelves.onExit(()=>{if(mine())retire()})
  let seen=0,available=false,closed=false,sleep=null,serial=0,processing=false,receiving=false,canInvite=false,studioState='network'
+ // 邀请文字的开关：新版画室用 Claude 拟邀请，单独上报；旧版画室不报，仍跟绘图同开同关（D-032）。
+ let wordsOpen=false,wordsState='network'
  const awake=()=>sleep?.()
  const connected=()=>!!key&&seen>0&&clock()-seen<46000
  const invitation=invitations(app,{clock,shelves,wake:awake,ready:()=>
-  !connected()||!canInvite?'network':active()||receiving?'busy':available?'ready':studioState})
+  !connected()||!canInvite?'network':active()||receiving?'busy':wordsOpen?'ready':wordsState})
  const live=()=>connected()&&available&&!receiving&&!active()&&!invitation.active()
  const view=j=>{
   if(!j)return null
@@ -188,14 +190,14 @@ export function openStudio(app,{root,clock,shelves}){
   retire();r.json({ok:true})
  })
  desk('rest',(q,r)=>{
-  serial++;seen=0;available=false;awake()
+  serial++;seen=0;available=false;wordsOpen=false;awake()
   invitation.rest()
   const j=active()
   if(j&&!receiving)fallback(j.ticket)
   r.json({ok:true})
  })
  desk('keep',(q,r)=>{
-  if(invitation.keep(q.body.id)){seen=clock();available=false;return r.json({current:true})}
+  if(invitation.keep(q.body.id)){seen=clock();available=false;wordsOpen=false;return r.json({current:true})}
   const j=active(),ok=!!j&&j.ticket===q.body.id
   if(ok){
    seen=clock();available=false
@@ -208,6 +210,9 @@ export function openStudio(app,{root,clock,shelves}){
   available=q.body.open===true;seen=clock()
   canInvite=q.body.invitations===1
   studioState=available?'ready':invitationReason(q.body.state)
+  const own=typeof q.body.words==='boolean'
+  wordsOpen=own?q.body.words:available
+  wordsState=own?(wordsOpen?'ready':invitationReason(q.body.wordsState)):studioState
   awake()
   const j=active()
   if(j&&!available&&j.stage==='queued')fallback(j.ticket)
@@ -223,7 +228,7 @@ export function openStudio(app,{root,clock,shelves}){
   const next=active()
   seen=clock()
   const phone=handset()?.id||''
-  if(!next&&canInvite&&available){
+  if(!next&&canInvite&&wordsOpen){
    const job=invitation.take()
    if(job)return r.json({phone,job})
   }
@@ -236,7 +241,7 @@ export function openStudio(app,{root,clock,shelves}){
   const b=q.body||{}
   if(!validCode(b.id)||Object.keys(b).sort().join(',')!=='id,result')fail('文案未通过校验。')
   const result=invitation.deliver(b.id,b.result)
-  seen=clock();available=false;r.json(result)
+  seen=clock();available=false;wordsOpen=false;r.json(result)
  })
  desk('deliver',express.raw({type:'application/octet-stream',limit:'16mb',inflate:false}),async(q,r)=>{
   const {ticket,hash}=q.work

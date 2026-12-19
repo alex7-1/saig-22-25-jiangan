@@ -1,13 +1,17 @@
-// 公开画室“拟邀请”是访客用的功能，默认只走原来的 Codex 拟稿和预写邀请，不走 Claude（D-034）。
-// 原因：访客在中国大陆，Anthropic 的支持地区条款不允许向这些终端用户提供 Claude。
-// 下面的 Claude 写法和每日上限留作备用，只有显式设 JIANGAN_INVITE_ENGINE=claude 才开；访客在中国大陆时不得打开。
+// 公开画室“拟邀请”改走 Claude Opus 5.5 后的用法和每日上限（D-032 补充，D-034）。
+// 比赛期间使用者只有本人（德国）和评委（台湾），都在 Anthropic 支持地区；以后若有中国大陆的使用者，
+// 要设 JIANGAN_INVITE_ENGINE=codex 后重开画室，关掉这条 Claude 路。
+// 次数按北京时间每天归零，记在本机身份文件里，画室重启也不清零。到上限后网页改用预写邀请。
+// 访客只选画题和语气编号，不传自由文字；Claude 的失败原因换成网站已有的画室原因。
 export const dailyLimit=(env=process.env)=>{
  const n=Number(env.JIANGAN_INVITE_DAILY)
  return env.JIANGAN_INVITE_DAILY!==undefined&&env.JIANGAN_INVITE_DAILY!==''&&Number.isSafeInteger(n)&&n>=0?n:200
 }
-// 本机有没有 Claude 密钥都不影响：默认 codex。
+// 显式写 codex 或 claude 就照办；没写时，本机设了 Claude 密钥才用 Claude，否则保持原来的 Codex 拟稿。
 export function inviteEngine(env=process.env){
- return String(env.JIANGAN_INVITE_ENGINE||'').trim().toLowerCase()==='claude'?'claude':'codex'
+ const pick=String(env.JIANGAN_INVITE_ENGINE||'').trim().toLowerCase()
+ if(pick==='codex'||pick==='claude')return pick
+ return String(env.ANTHROPIC_API_KEY||'').trim()?'claude':'codex'
 }
 const dayOf=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai'}).format(now)
 export function wordsBook(identity,clock=Date.now,limit=dailyLimit()){
