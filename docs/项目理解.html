@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江岸拾光 · 项目理解</title>
+<!-- 内容与同目录 项目理解.md 一致，改一处要同步改另一处。明暗约定与各产品一致：html[data-theme]、color-scheme、localStorage saig-theme，首屏前设好。 -->
+<script>
+(function(){
+  var t=null; try{t=localStorage.getItem('saig-theme')}catch(e){}
+  if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  document.documentElement.style.colorScheme=t;
+})();
+</script>
+<style>
+:root{
+  --page:#f4eee2; --ink:#2b2520; --soft:#6b5f52; --line:#d9cdb8; --seal:#b0392a;
+  --ming-bg:#fffaf0; --ming-ink:#2b2520; --ming-edge:#c9a24a;
+  --an-bg:#22262c; --an-ink:#ede7da; --an-edge:#b0392a;
+  --table-head:#eadfca; --code:#efe6d3;
+}
+:root[data-theme="dark"]{
+  --page:#15171b; --ink:#e6e0d4; --soft:#a59c8e; --line:#353a42; --seal:#d8604c;
+  --ming-bg:#2c2f35; --ming-ink:#f3ede2; --ming-edge:#d4b261;
+  --an-bg:#0b0c0e; --an-ink:#e6e0d4; --an-edge:#d8604c;
+  --table-head:#23272d; --code:#262a30;
+}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;color:var(--ink);background:var(--page);font:16px/1.75 "Noto Serif SC","Songti SC","SimSun",serif;transition:background .2s,color .2s}
+main{max-width:780px;margin:0 auto;padding:28px 18px 64px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:2px solid var(--seal);padding-bottom:12px;margin-bottom:20px}
+h1{margin:0;font-size:28px;letter-spacing:.06em}
+h1 small{display:block;font-size:13px;color:var(--soft);letter-spacing:0;font-weight:normal;margin-top:4px}
+h2{font-size:21px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--seal)}
+h3{font-size:17px;margin:28px 0 10px}
+p,li{margin:6px 0}
+ul,ol{padding-left:22px}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.86em;background:var(--code);padding:1px 5px;border-radius:4px;word-break:break-all}
+.toggle{display:flex;border:1.5px solid var(--seal);border-radius:999px;overflow:hidden;flex:none}
+.toggle button{all:unset;cursor:pointer;padding:6px 16px;font-size:15px;color:var(--seal)}
+.toggle button[aria-pressed="true"]{background:var(--seal);color:#fff}
+.toggle button:focus-visible{outline:2px solid var(--ming-edge);outline-offset:-3px}
+.ming,.an{border-radius:8px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.ming{background:var(--ming-bg);color:var(--ming-ink);border-color:var(--ming-edge)}
+.an{background:var(--an-bg);color:var(--an-ink);border-color:var(--an-edge)}
+.an code{background:rgba(255,255,255,.1);color:inherit}
+.tag{display:inline-block;font-weight:bold;margin-right:8px;padding:0 8px;border-radius:4px;font-size:14px}
+.ming .tag{background:var(--ming-edge);color:#fff}
+.an .tag{background:var(--an-edge);color:#fff}
+.note{color:var(--soft);font-size:14px}
+.punch{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--table-head)}
+th:first-child,td:first-child,.gates td:nth-child(2),.gates th:nth-child(2){white-space:nowrap}
+th.m{border-top:4px solid var(--ming-edge)}
+th.a{border-top:4px solid var(--an-edge)}
+@media (max-width:440px){h1{font-size:22px}main{padding:20px 14px 48px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>江岸拾光 · 项目理解<small>武汉现场赛 22–25 号 · 北京时间 2026 年 12 月 19 日</small></h1>
+  <div class="toggle" role="group" aria-label="显示模式">
+    <button type="button" data-set="light" aria-label="明亮主题">☀ 明</button>
+    <button type="button" data-set="dark" aria-label="暗色主题">☾ 暗</button>
+  </div>
+</header>
+
+<div class="ming"><span class="tag">明</span>我们做的是武汉现场赛 22–25 四道江岸文化题，合成一个产品。</div>
+<div class="an"><span class="tag">暗</span>真正比的是两件事：API 接得聪不聪明；skill 管不管得住 API，不白花。</div>
+<p class="note">第一节是用户的判断，第二节起是 Claude 的补充理解。每一条都按「明＝表面看到的」「暗＝底下真正在比的」写。</p>
+
+<h2>一、用户的判断</h2>
+<div class="ming"><span class="tag">明</span>比赛发了 34 张题卡，看上去比的是谁的工具功能全、页面好看、演示顺。</div>
+<div class="an"><span class="tag">暗</span>大家能调的模型差不多。题卡只是套在外面的一层 skill 壳子，里面比的是 API：
+  <ol>
+    <li><b>谁的 API 接得聪明</b>：在哪一步调、调哪一家、调完怎么核对。</li>
+    <li><b>谁的 skill 更能约束 API</b>：不乱调、不重复调、不编造、不超额，不造成浪费。</li>
+  </ol>
+</div>
+<p>比赛规则自己就写着这条暗线：“不记录密钥，不消耗未授权额度。无须联网的功能优先离线。”<span class="note">（比赛规则.md「其他题的底线」）</span></p>
+
+<h2>二、Claude 的理解</h2>
+
+<h3>1. 接得聪明，先要知道哪里不接</h3>
+<div class="ming"><span class="tag">明</span>江岸拾光看起来是一个 AI 产品。</div>
+<div class="an"><span class="tag">暗</span>它的大部分功能根本不调大模型，是写死的确定程序：
+  <ul>
+    <li>71 条中英文讲解、19 份公开出处：事先查好，放进史料册。</li>
+    <li>144 段配音、识字、听写：本机离线完成。</li>
+    <li>明信片 148×105 毫米、四边 3 毫米出血、约 300 像素每英寸：程序计算，不让模型排版。</li>
+    <li>报名、满额、提醒、签到、活动结束 7 天清名单：程序执行，不让模型记账。</li>
+    <li>读写图片文件里的隐藏标识：程序读写，结果每次一样。</li>
+  </ul>
+  模型只放在<b>非它不可</b>的四个位置：现画新图、活动策划和润色、深入讲解（听懂问题、挑史料、组织语言）、看图复核。
+</div>
+<p class="punch">少调一次就省一次；不调模型的地方，也就没有机会编造。</p>
+
+<h3>2. 约束不是一句提示词，是几道闸</h3>
+<div class="ming"><span class="tag">明</span>skill 看起来是写给 AI 的一份说明书。</div>
+<div class="an"><span class="tag">暗</span>真正管用的约束落在程序和账本里，提示词只是最外面一层。</div>
+<div class="scroll"><table class="gates">
+  <tr><th>闸</th><th>管什么</th><th>江岸拾光里的样子</th></tr>
+  <tr><td>额度闸</td><td>不超额</td><td>全站新画图共用本人一周额度的 5%。每画一张前，先留出“取整误差＋单张最大用量”，不够就停画（<code>work/web/desktop/quota.mjs</code>）。额度用完就改用现成画稿套印，页面写明“本次未新生成”</td></tr>
+  <tr><td>入口闸</td><td>不被外人白用</td><td>公开访客只能选 3 个画题、4 种语气，塞不进自由指令，也传不进书案内容（<code>work/web/site/public/invitation-options.mjs</code>）</td></tr>
+  <tr><td>事实闸</td><td>不编</td><td>讲解只按所附史料回答；资料不够就直说“暂无确切资料”（<code>work/app/lib/guide.mjs</code>）</td></tr>
+  <tr><td>标识闸</td><td>不越权</td><td>图片已有生成标识就原样保留，拒绝再写（<code>work/app/lib/label.mjs</code>）。所以这个工具没法拿去去掉别人的标识</td></tr>
+  <tr><td>身份闸</td><td>不偷换</td><td>只认指定的模型和档位，回来的型号不对就不收，不悄悄换成便宜模型</td></tr>
+  <tr><td>节奏闸</td><td>不重复</td><td>画图一张一张来，失败就停；同一单不跑两次；超时就撤销</td></tr>
+</table></div>
+
+<h3>3. 浪费不只是钱</h3>
+<div class="ming"><span class="tag">明</span>省 API，就是省钱、省额度。</div>
+<div class="an"><span class="tag">暗</span>还有四种更贵的浪费：
+  <ul>
+    <li><b>时间</b>：游客站在老房子前等 30 秒就走了。所以先给本地现成的答案，需要联网的再补上。</li>
+    <li><b>信任</b>：编错一条史实，23 号整题零分（题卡零分红线）。</li>
+    <li><b>重复劳动</b>：每办一场活动都从头策划。所以把一次做对的结果固定成样例和模板：12 处主题、36 幅现成画稿，「一叶家书」全套活动样例。额度花一次，成果反复用。</li>
+    <li><b>话太多</b>：换成 Claude 后，写一封邀请约 300 字，原来的 GPT-6.3 约 145 字，而且后者更短、更有劲（D-032 本机实测）。字多了既花钱，又耽误人读。换了 API，规矩也要跟着调，比如给文案加字数上限。</li>
+  </ul>
+</div>
+
+<h3>4. 壳子有两层：产品里一层，开发时一层</h3>
+<div class="ming"><span class="tag">明</span>skill 管的是产品里调用的模型。</div>
+<div class="an"><span class="tag">暗</span>写这个产品的 AI（Codex、Claude）本身也是被 skill 管着的 API。下面这些规矩管的是<b>开发用的 API</b>，防止它重复干活、覆盖别人、擅自上线：
+  <ul>
+    <li>AGENTS.md、项目记忆、交接、验收基线；</li>
+    <li>“没验过不说已验证”；</li>
+    <li>“不覆盖别人的改动”。</li>
+  </ul>
+  两层壳省的是同一样东西：别让 API 白跑。
+</div>
+<p class="punch">这次加的 git 也属于开发这一层：每次改了什么、什么时候改的，一查就清楚，不用靠聊天记录回忆。</p>
+
+<h3>5. 壳子不变，API 可以换</h3>
+<div class="ming"><span class="tag">明</span>12 月 19 日上午，各题陆续把在线文字从 Codex（ChatGPT）额度换接到 Claude Opus 5.5。</div>
+<div class="an"><span class="tag">暗</span>这正好说明：题卡和规矩是壳，API 是能换的芯。江岸拾光按活儿分配 API：
+  <ul>
+    <li><b>在线文字</b>（深入讲解、活动定制、邀请润色）换成 Claude Opus 5.5（D-032）。本机已改完并实测，还没上线；正式站 1.5.13 仍走原来的通道。即时文字用中档，讲解和整份策划用高档，每一档都定了输出上限和最长等待时间；回来的型号不对就不收。四轮实测合计约 0.37 美元。</li>
+    <li><b>画图、看图复核</b>仍走本机 Codex 登录的 ChatGPT 账户，每周 5% 的额度闸不变。</li>
+    <li><b>不换的两处</b>：22 号公开画室的“拟邀请”由访客触发，访客在中国大陆，按 Anthropic 支持地区条款不走 Claude，仍用原 Codex 拟稿，Codex 不可用时用预写邀请；为它写好的 Claude 写法和每日上限留着，默认关闭（D-034）。豚豚自由问答由访客触发，换之前得先加“按美元计的用量上限”。</li>
+    <li><b>还有地理限制</b>：境内服务器连不上 Claude 的接口，所以文字请求只能从本人电脑上的连接器发出去。</li>
+  </ul>
+</div>
+<p class="punch">接得聪明，就是按活儿挑 API：长文字和推理交给擅长的那家，画图交给能画的那家。换芯的时候，闸不能跟着丢；还没有闸的入口，先不换。</p>
+
+<h3>6. 这个判断的边界</h3>
+<div class="ming"><span class="tag">明</span>只要 API 接得好、管得住，就能赢。</div>
+<div class="an"><span class="tag">暗</span>有三件事 API 解决不了：
+  <ul>
+    <li><b>导师看的是结果</b>：图能不能直接打样，20 问答对几问，20 张图判对几张。这些硬指标靠确定的工程（尺寸、出血、出处、标识）拿分，跟模型聪不聪明关系不大。</li>
+    <li><b>管得太紧也是浪费</b>：额度用完后，现场演示“输入新主题出 3 套”只能用现成画稿套印，效果打折扣。闸要给演示留余量。</li>
+    <li><b>自测不等于导师测</b>：204 问、40 张图都是我们自己出的题，导师还没测过。</li>
+  </ul>
+</div>
+
+<h2>三、四道题的明线和暗线</h2>
+<div class="scroll"><table>
+  <tr><th>题</th><th class="m">明 · 评委看到的</th><th class="a">暗 · 真正在比的</th><th>我们的接法和闸</th></tr>
+  <tr><td>22 老街文创</td><td>3 套图案、三种产品印刷稿、素材来源表</td><td>图能不能直接打样，额度花得值不值</td><td>12 处主题、36 幅画稿一次画好，反复用。尺寸和出血由程序排。新画要过 5% 额度闸，额度用完就套印现成画稿，并写明没有新画</td></tr>
+  <tr><td>23 老街讲解</td><td>10 栋楼问答、语音、中英文</td><td>不编造</td><td>史料先查好写死。模型只负责听懂问题、挑条目、组织语言。没依据就说“暂无确切资料”</td></tr>
+  <tr><td>24 文化活动</td><td>策划案、海报、报名、提醒、小结</td><td>哪些交给模型，哪些必须由程序做</td><td>只有策划、文案、润色走模型，而且要主办人确认。报名、提醒、签到、清名单全由程序做</td></tr>
+  <tr><td>25 作品自查</td><td>判 20 张图、隐藏标识读写、登记表导出</td><td>判断稳不稳，会不会被文件名带偏，能不能被拿去去标识</td><td>先在本机识字判断，联网复核要先确认图片可公开。读写由确定程序完成，已有标识只读不改</td></tr>
+</table></div>
+
+<h2>四、git 怎么看</h2>
+<ul>
+  <li><b>只在本机</b>：2026-12-19 建库，分支 main，没有远程，不推送。云端备份照旧走接手中心，根目录 <code>.gitignore</code> 没改。</li>
+  <li><b>不进 git 的</b>：交付分块（<code>work/交接资源</code> 下的 .bin 和 .zip）写在 <code>.git/info/exclude</code>，只对本机 git 生效，不影响备份。缓存、私有数据、<code>outputs</code>、素材原件沿用 <code>.gitignore</code>。</li>
+  <li><b>第一批提交按功能分开</b>：规矩和记忆 → 公共底座 → 22 → 23 → 24 → 25 → 网站程序和页面 → 服务器、画室和连接器 → 检查和出包工具 → 项目理解。每道题的提交说明里逐条写了“题卡要求 → 对应功能”，<code>git log</code> 本身就是一张功能地图。</li>
+  <li><b>D-032 写在哪</b>：哪些文件已经带了“文字换 Claude”的改动，写在各相关提交的“注意”里。之后的收尾改动单独提交。页面明暗模式和 README 由另一个会话负责，提交接在后面。</li>
+  <li><b>标签</b>：<code>snapshot-2026-12-19</code> 标的是第一次纳入 git 的本机源码。那时正式站是 1.5.13，本机已经带了 D-032 还没做完的改动，没跟线上逐个文件比对。以后每次上线打 <code>live-日期-短名</code> 标签，跟 13 号一个写法。</li>
+</ul>
+
+<h2>五、一句话收尾</h2>
+<div class="ming"><span class="tag">明</span>我们交的是一个江岸文化小产品。</div>
+<div class="an"><span class="tag">暗</span>我们交的是一套让 API 少花钱、不乱说、能复用的规矩。</div>
+</main>
+<script>
+(function(){
+  var root=document.documentElement;
+  function apply(t){
+    root.setAttribute('data-theme',t); root.style.colorScheme=t;
+    document.querySelectorAll('.toggle button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===t))});
+  }
+  apply(root.getAttribute('data-theme')||'light');
+  document.querySelectorAll('.toggle button').forEach(function(b){
+    b.addEventListener('click',function(){apply(b.dataset.set);try{localStorage.setItem('saig-theme',b.dataset.set)}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+/* 明暗变量：亮色为原值，暗色在 html[data-theme="dark"] 下换用（由 tokenize.cjs 生成，可手调暗色值） */
+:root{--bg-ece6d4:#ece6d4;--bg-efe8d8:#efe8d8;--bg-f1efdf:#f1efdf;--bg-f6efdb:#f6efdb;--bg-f6f1e4:#f6f1e4;--bg-fffefa:#fffefa;--bg-ffffff:#fff;--ln-446c61:#446c61;--ln-c8bfa9:#c8bfa9;--sh-402f1542:#402f1542;--sh-492c1526:#492c1526;--sh-58411820:#58411820;--sh-66471e38:#66471e38;--tx-384c42:#384c42;--tx-485b50:#485b50;--tx-53634e:#53634e;--tx-625b4b:#625b4b;--tx-655e50:#655e50;--tx-686553:#686553;--tx-705339:#705339;--tx-716553:#716553}
+:root[data-theme="dark"]{--bg-ece6d4:#1d1a12;--bg-efe8d8:#1d1a13;--bg-f1efdf:#1c1b15;--bg-f6efdb:#1e1b12;--bg-f6f1e4:#1d1b16;--bg-fffefa:#1d1d1b;--bg-ffffff:#1d1d1d;--ln-446c61:#60897d;--ln-c8bfa9:#4c4637;--sh-402f1542:#402f1542;--sh-492c1526:#492c1526;--sh-58411820:#58411820;--sh-66471e38:#66471e38;--tx-384c42:#bdd1c6;--tx-485b50:#b6c8bd;--tx-53634e:#b5c4b0;--tx-625b4b:#c6bfb0;--tx-655e50:#c4beb0;--tx-686553:#bfbcab;--tx-705339:#d7bba3;--tx-716553:#c4b9a8}
+.meetings{max-width:1216px;--pad:clamp(20px,2.4vw,36px)}
+.eventBuilder{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(20px,2.6vw,36px);align-items:start}
+.eventForm{padding:var(--pad)}
+.eventForm .field{margin-bottom:15px}
+.eventForm fieldset .chips{flex-wrap:nowrap}
+.eventForm fieldset .chips button{font-size:15px;padding-inline:8px;flex:1}
+.eventForm .legend{padding:0}
+.eventForm .note{margin-bottom:17px}
+#evTheme{font:600 19px/1.45 var(--song);letter-spacing:.03em}
+.clockRow{grid-template-columns:minmax(232px,2fr) minmax(0,1fr)}
+.eventMotifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.picBtn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:5px;padding:6px;overflow:hidden}
+.picBtn[aria-pressed=true]{background:var(--jade);border-color:var(--ln-446c61)}
+.picBtn img{width:42%;max-width:60px;aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply}
+.picBtn b{font:600 15px/1.3 var(--song);letter-spacing:.015em}
+.eventDetails{border-top:1px solid var(--line);padding-top:10px}
+.eventForm .designIdea{float:right;position:relative;z-index:1;margin-top:8px;min-height:32px;padding:4px 11px}.eventForm .row:has([data-action=picture]){flex-wrap:wrap;gap:4px 10px}.eventForm .row:has([data-action=picture]) .text-btn{font-size:13px}.eventForm .row:has([data-action=picture]) .icon{width:15px}
+.eventDetails summary{font-weight:550;font-size:14px;min-height:32px;line-height:2.2}
+.eventDetails textarea{font-size:14px}
+.draftSide{padding:22px var(--pad) 25px;background:var(--bg-efe8d8);position:sticky;top:15px}
+.meetings h2,.planBox h2{font-size:22px}
+.posterBox{position:relative;display:grid;place-items:center;min-height:330px;margin-top:12px}
+#enlarge,.posterButton{cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+#enlarge{display:flex;align-items:center;justify-content:center;max-width:100%;width:100%}
+#enlarge:disabled{opacity:.83}
+#draftImage{width:100%;max-width:min(366px,36vh,95%);min-width:min(243px,95%);aspect-ratio:216/303;object-fit:cover;box-shadow:-2px 6px 21px var(--sh-402f1542),0 1px 3px var(--sh-58411820);transform:rotate(-1.6deg);transition:opacity .2s}
+#draftImage.draftBlur{opacity:.64;filter:saturate(.6)}
+#draftMsg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink);border-radius:4px;padding:10px 15px;width:max-content;max-width:90%;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-size:14px}
+#draftCopy{font:500 17px/1.8 var(--song);margin:7px 0 10px}
+.exampleList{display:grid;gap:6px;margin-top:9px}
+.exampleList button{padding:11px 6px;display:flex;align-items:center;gap:16px;text-align:left;border-bottom:1px solid var(--line)}
+.exampleList button:last-child{border-bottom:0}
+.exampleList button:hover{background:var(--bg-f6efdb)}
+.exampleList img{width:65px;aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply}
+.exampleList button span{display:grid;gap:7px;flex:1}
+.exampleList b{font:600 17px/1.5 var(--song)}
+.exampleList small{color:var(--quiet)}
+.bigPoster{max-height:calc(89svh - 110px);margin:auto}
+.posterDialog .dialogBody{padding:14px;background:var(--wash)}
+.eventCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px}
+.eventCard{display:flex;align-items:center;gap:20px;padding:23px}
+.eventCard:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.eventCard img{width:29%;aspect-ratio:1;object-fit:cover;border-radius:4px;mix-blend-mode:multiply}
+.eventCard>div{flex:1;min-width:0}
+.eventCard h2{margin-block:9px}
+.eventCard p,.eventCard .row:last-child{font-size:14px}
+.eventCard p{color:var(--quiet)}
+.meetBar{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);padding:16px 0}
+.meetTitle{padding:2px 0 22px}
+.meetTitle h1{font:400 clamp(35px,3.8vw,52px)/1.28 var(--pen)}
+.meetDetails{display:flex;gap:8px 26px;flex-wrap:wrap;font-size:14px;color:var(--tx-686553);margin-top:12px}
+.meetDetails span{display:flex;gap:7px;align-items:start}
+.meetDetails .icon{margin-top:4px}
+.meetTabs{display:flex;gap:clamp(17px,4vw,60px);align-items:center;margin-bottom:22px;border-bottom:1px solid var(--ln-c8bfa9)}
+.meetTabs button{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--tx-53634e);font:600 18px/1.5 var(--song);min-height:50px;border-bottom:3px solid transparent;padding:8px 2px 12px}
+.meetTabs button[aria-pressed=true],.meetTabs button:hover{border-color:var(--red);color:var(--red)}
+.invitePane{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:24px}
+.posterPane{background:var(--bg-ece6d4);padding:24px 18px 19px}
+.posterButton{width:100%}
+.posterButton img{width:min(88%,410px,44vh);aspect-ratio:216/303;box-shadow:0 6px 22px var(--sh-66471e38),0 2px 3px var(--sh-492c1526)}
+.posterPane>.row{margin-top:22px}
+.inviteTools{display:grid;gap:20px}
+.inviteTools>.panel{padding:19px var(--pad) 23px}
+.joinTools{display:flex;gap:22px;align-items:center;margin-top:14px}
+.joinTools p{font-size:14px;color:var(--quiet);margin-top:6px;line-height:1.6}
+.joinIcon{width:106px;aspect-ratio:1;flex-shrink:0;display:grid;place-items:center;background:var(--wash);border-radius:5px;color:var(--accent)}
+.isShared .joinIcon{width:119px;border:1px solid var(--line);background:var(--bg-ffffff);cursor:zoom-in}
+.joinIcon button{cursor:zoom-in}
+.publicCopy{white-space:pre-line;font:500 17px/1.85 var(--song);color:var(--tx-384c42);padding:17px 0 4px;letter-spacing:.02em;overflow-wrap:anywhere}
+.planBox{padding:var(--pad)}
+.planTop{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:23px}
+.planGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px 44px}
+.planGrid p{font-size:15px;line-height:1.8;color:var(--tx-485b50);margin-top:6px}
+.planGrid h3,.summaryIntro h3{margin-bottom:5px}
+.planFacts section+section{margin-top:17px}
+.planTimes>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:12px 0 10px;border-bottom:1px solid var(--faint)}
+.planTimes time{font-size:14px;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+.planTimes small{font-weight:400;background:var(--wash);color:var(--tx-705339);margin-left:6px;border-radius:4px;padding:3px 7px;font-size:12px}
+.planTimes p{font-size:14px}
+.costRow{display:grid;grid-template-columns:1.35fr 1fr 60px;gap:10px;padding-block:12px;border-bottom:1px solid var(--line);font-size:14px}
+.costRow span:last-child{text-align:right}
+.planMoney small{display:block;margin-top:10px}
+dialog .planGrid{gap:20px 24px}
+dialog .planTimes>div{gap:10px}
+.meetNums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg-f1efdf);padding:21px 0;margin:20px 0 22px;border-radius:6px}
+.meetNums>div{padding-inline:clamp(18px,3vw,42px);border-right:1px solid var(--line)}
+.meetNums>div:last-child{border:0}
+.meetNums span{font-size:14px;color:var(--tx-716553)}
+.meetNums b{display:block;font:600 clamp(23px,2.25vw,32px)/1.4 var(--song);margin-top:4px;font-variant-numeric:lining-nums}
+.rollTools{margin-bottom:18px}
+.seatSearch{display:flex;align-items:center;gap:8px;padding-left:12px;background:var(--bg-fffefa);border:1px solid var(--line);border-radius:5px}
+.seatSearch input{border:0;background:transparent;min-height:39px;padding:8px 8px 8px 0}
+.seatSearch input:focus{box-shadow:none}
+.seatSearch:focus-within{border-color:var(--accent)}
+.seatGrid{display:grid;grid-template-columns:1.2fr 1fr 1fr 110px;gap:13px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.seatGrid>:last-child{justify-self:end}
+.seatCaption{color:var(--tx-655e50);background:var(--wash);font-size:13px}
+.seatItem small{display:block;color:var(--quiet)}
+.seatItem .btn{min-width:93px}
+.summaryIntro{margin-block:22px;border-block:1px solid var(--line);padding:20px 14px;background:var(--bg-f6f1e4)}
+.summaryIntro span{font-size:14px;color:var(--tx-625b4b)}
+.reviewFacts dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:13px 10px;line-height:1.8;border-bottom:1px solid var(--faint)}
+.reviewFacts dt{font-weight:600;color:var(--accent)}
+.scannable{text-align:center}
+.scannable img{width:min(306px,100%);margin:15px auto 13px;border:1px solid var(--line);border-radius:5px}
+.scannable p+p{margin-top:10px}
+@media(max-width:1120px){.eventBuilder{grid-template-columns:1.14fr 1fr;gap:20px}.picBtn{flex-direction:column;gap:6px}.picBtn img{width:57%}.picBtn b{font-size:14px}.eventForm fieldset .chips button{font-size:14px}.invitePane{grid-template-columns:.9fr 1.1fr;gap:16px}.inviteTools{gap:16px}.joinTools{gap:14px}.joinIcon{width:84px}.eventCard{padding:18px;gap:14px}.seatGrid{padding-inline:8px}}
+@media(max-width:900px){.clockRow{grid-template-columns:minmax(210px,1.7fr) minmax(0,1fr)}.clockRow input{padding-inline:7px}.eventForm fieldset .icon{display:none}.eventMotifs{gap:7px}.joinIcon:not(:has(img)){display:none}.isShared .joinIcon{width:90px}.posterPane{padding-inline:12px}.planGrid{gap:27px}.eventCards{gap:14px}.eventCard img{width:23%}.eventCard h2{font-size:19px}.eventCard p{font-size:13px}.eventCard>.row{font-size:13px}}
+@media(max-width:800px){.meetings{--pad:19px}.eventBuilder{grid-template-columns:minmax(0,1fr)}.draftSide{position:static}.eventForm{padding:var(--pad)}.eventForm fieldset .chips{gap:6px}.eventForm fieldset .chips button{font-size:14px}.picBtn{flex-direction:row;justify-content:center}.picBtn img{width:38%}.eventCard img{width:27%}.eventCards{grid-template-columns:1fr}.clockRow{grid-template-columns:1.7fr 1fr}.clockRow input{padding-inline:9px}.meetBar{padding:12px 0}.meetBar .row{gap:9px}.meetTitle h1{font-size:34px}.meetDetails{gap:5px 16px;margin-top:9px}.meetTabs{gap:24px;justify-content:space-between;margin-bottom:16px}.meetTabs button{font-size:16px}.invitePane{grid-template-columns:minmax(0,1fr)}.inviteTools{display:contents}.inviteTools>:first-child{order:-1}.joinIcon:not(:has(img)){display:grid}.posterButton img{width:min(87%,310px)}.planGrid{grid-template-columns:minmax(0,1fr);gap:23px}.planBox .btn{min-height:40px;padding:8px 12px}.meetings h2{font-size:20px}.publicCopy{font-size:16px}.meetNums{padding:13px 0}.meetNums>div{padding-inline:12px}.seatGrid{grid-template-columns:1.3fr 1.1fr .95fr 95px;gap:9px}.seatGrid .btn{min-width:86px}.reviewFacts dl{grid-template-columns:80px minmax(0,1fr);gap:10px;padding-inline:0}.draftSide #enlarge{max-width:320px}.meetings .pageHead{gap:8px}}
+@media(max-width:575px){.meetings{--pad:16px}.meetings .pageHead .row{gap:6px}.meetings .pageHead .text-btn{font-size:13px}.eventForm fieldset .chips button{font-size:14px;padding-inline:5px}.eventForm fieldset .chips{gap:6px}.clockRow{grid-template-columns:minmax(190px,1.9fr) minmax(84px,1fr);gap:10px}.clockRow input{padding-inline:6px;font-size:14px;min-width:0}.clockRow .field i{font-size:11px}.eventForm input,.eventForm textarea{font-size:15px}#evTheme{font-size:18px}.picBtn{flex-direction:column}.picBtn img{width:62%}.picBtn b{font-size:13px}.eventForm .field{margin-bottom:13px}.eventForm .field>span{font-size:13px}.meetBar .text-btn{font-size:13px}.meetBar{gap:8px}.meetBar .row{gap:9px}.meetBar .ib{width:31px}.meetTitle{padding-bottom:13px}.meetTitle h1{font-size:29px}.meetTitle>div{gap:7px}.meetDetails{flex-direction:column;font-size:13px}.meetTabs{gap:11px}.meetTabs button{white-space:nowrap;font-size:15px;min-height:40px;padding:5px 0 10px}.meetTabs .icon{display:none}.meetings h2{font-size:19px}.isShared .joinIcon{width:84px}.joinIcon{width:67px}.joinTools{gap:12px}.joinTools h3{font-size:17px}.joinTools p{font-size:13px}.joinTools .btn,.posterPane .btn{font-size:13px;padding:7px 9px}.joinTools .btn svg,.posterPane .btn svg{width:15px}.joinTools .row{gap:7px}.posterPane>.row{gap:9px}.inviteTools>.panel{padding-block:14px 18px}.planTimes>div{gap:11px}.planTimes time{font-size:13px}.planGrid h3{font-size:17px}.planGrid p{font-size:14px}.costRow{font-size:13px;gap:6px}.roll .btn{padding-inline:9px}.roll>.row>.row{justify-content:space-between;gap:10px}.roll>.row>.row:first-child{width:auto}.meetNums{grid-template-columns:1fr 1fr;gap:11px 0;margin-block:12px}.meetNums>div{padding-inline:16px}.meetNums>div:nth-child(2){border-right:0}.meetNums b{font-size:21px;margin-top:1px}.meetNums span{font-size:13px}.seatSearch{width:100%}.seatSearch input{font-size:14px}.rollTools{gap:12px;margin-bottom:13px}.seatGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 82px;gap:7px;padding:10px 4px}.seatGrid>:nth-child(2){display:none}.seatGrid small{font-size:11px;word-break:normal}.seatGrid .btn{min-width:76px;padding:7px}.reviewFacts dl{font-size:14px;grid-template-columns:62px minmax(0,1fr)}.review .row{gap:9px}.review .btn{font-size:13px;padding-inline:8px}.eventCard{padding:15px}.eventCard img{width:25%}}
+@media(max-width:390px){.clockRow{grid-template-columns:1fr;gap:0}.clockRow .field>span{font-size:14px}.eventForm .field>span i{font-size:11px}.eventForm fieldset .chips button{font-size:13px;padding-inline:4px}.meetTabs{gap:7px}.meetTabs button{font-size:14px}.meetTitle h1{font-size:26px}.joinIcon:not(:has(img)){display:none}.joinTools .btn svg{display:none}.isShared .joinIcon{width:68px}.eventCard img{width:23%}.eventCard h2{font-size:17px}.posterPane .btn svg{display:none}.seatGrid small{font-size:10px}.roll .btn{font-size:12px}.planBox .planTop h2{font-size:17px}.planBox .planTop .btn{font-size:13px}}

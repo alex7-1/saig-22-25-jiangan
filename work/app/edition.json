@@ -1,0 +1,13 @@
+{
+  "name": "江岸拾光",
+  "modules": [
+    22,
+    23,
+    24,
+    25
+  ],
+  "home": "home",
+  "port": 18622,
+  "store": "atelier",
+  "version": "1.0.0"
+}

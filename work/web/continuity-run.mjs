@@ -1,0 +1,103 @@
+// 本机虚构活动，验证 23 → 22 → 24 / 25 与中断恢复。只用内置图案。
+import assert from 'node:assert/strict'
+import {createRequire} from 'node:module'
+import {kit,step,enter,click,fill,expect,wait,act,uiTime,okDialog} from './browser-kit.mjs'
+if(process.env.WEB_TEST_URL||process.env.NODE_ENV==='production')throw Error('本检查只在本机运行。')
+const sharp=createRequire(import.meta.url)('sharp')
+const app=await kit('web-continuity',{dynamic:true})
+const {host,tab}=app
+assert(host.startsWith('http://127.0.0.1:'))
+const mobile={isMobile:true,hasTouch:true,locale:'zh-CN',timezoneId:'Europe/Berlin'}
+const p=await tab(390,844,mobile),guest=await tab(360,780,mobile)
+const nav=k=>click(p,'nav a[href="#'+k+'"]')
+const field=n=>p.locator('[name="'+n+'"]')
+const desk=()=>p.request.get(host+'/api/desk').then(r=>r.json())
+const post=(path,data)=>p.request.post(host+path,{data,headers:{'X-Jiang-An':'studio'}})
+const print=async(motto,edition)=>{
+ const r=await post('/api/print/output',{theme:'古德寺',site:'gude',style:1,kind:'magnet',format:'png',bleed:3,motto,edition})
+ assert(r.ok())
+ return sharp(await r.body()).raw().toBuffer()
+}
+const chosen=()=>p.locator('#motifs [aria-pressed=true]').innerText()
+const input=async(n,v)=>assert.equal(await field(n).inputValue(),v)
+const settle=async()=>{
+ await wait(p,'#showcase img[src]')
+ await p.locator('#pressStatus').waitFor({state:'hidden',timeout:45000})
+}
+const start=uiTime(Date.now()+7*86400000).slice(0,10)+'T14:30'
+let resource=''
+try{
+ await enter(p,host+'/#tour/gude')
+ await wait(p,act('make'));await nav('press');await settle()
+ assert.equal(await p.locator('#theme').inputValue(),'古德寺')
+ await click(p,'[data-kind=magnet]');await click(p,'#patternGrid [data-i="1"]')
+ await click(p,'#moreDesign summary');await p.locator('#motto').fill('好风从江上来')
+ await step(p,'finishType');await settle()
+ const before=await print('',0),after=await print('好风从江上来',0)
+ assert(!before.equals(after));assert(!after.equals(await print('好风从江上来',1)))
+ await nav('event');await wait(p,'#evTheme')
+ await input('theme','古德寺');assert.equal(await chosen(),'花窗映月')
+ await step(p,'focusVenue')
+ assert(await field('venue').evaluate(e=>e===document.activeElement))
+ await fill(p,'venue','庭院入口');await fill(p,'cap','12');await fill(p,'lead','15')
+ await fill(p,'start',start);await fill(p,'theme','亲子刻印小课')
+ assert.equal(await chosen(),'花窗映月')
+ await nav('press');await settle()
+ await click(p,'#patternGrid [data-i="0"]');await step(p,'event');await wait(p,'#evTheme')
+ const verify=async()=>{
+  await input('theme','亲子刻印小课');await input('venue','庭院入口')
+  await input('cap','12');await input('start',start);await input('lead','15')
+  assert.equal(await chosen(),'雨过莲台')
+ }
+ await verify();await p.reload();await wait(p,'#evTheme');await verify()
+ await nav('press');await settle();await p.reload();await settle()
+ assert.equal(await p.locator('#motto').inputValue(),'好风从江上来')
+ assert.equal(await p.locator('#showcase img').getAttribute('data-use'),'magnet')
+ await nav('event');await wait(p,'#evTheme');await verify()
+ await click(p,'#confirmMeet');await expect(p,'#eventState','未开放')
+ const e=(await desk()).events[0]
+ resource='/api/events/'+e.id
+ assert.equal(e.shared,false)
+ assert(!await p.evaluate(()=>sessionStorage.getItem('jiang-an.sketch.1.event')))
+ await expect(p,'[data-file=poster]','下载样稿')
+ const preview=await p.context().newPage()
+ await enter(preview,host+'/e/'+e.id)
+ await expect(preview,'.gStatus','未开放')
+ assert.equal(await preview.locator('#signup').count(),0)
+ assert.equal((await post('/join/'+e.id,{action:'join',alias:'虚构游客',agree:true})).status(),409)
+ assert.equal((await guest.request.get(host+'/e/'+e.id)).status(),404)
+ await preview.close()
+ await step(p,'share');await okDialog(p);await expect(p,'#eventState','报名中')
+ await p.locator('#dialog [data-action=close]').click()
+ await expect(p,'[data-file=poster]','下载海报')
+ assert((await desk()).events[0].shared)
+ await enter(guest,host+'/e/'+e.id);await wait(guest,'#alias')
+ await guest.locator('#alias').fill('练习燕子');await guest.locator('#agree').check()
+ await click(guest,'#signup button');await expect(guest,'.ticketTrip','14:30')
+ await expect(guest,'.ticketTrip','庭院入口');await expect(guest,'.alarm','14:15')
+ await guest.reload();await wait(guest,'.ticketTrip')
+ await nav('press');await settle()
+ await step(p,'save');await expect(p,act('save'),'已收藏')
+ await nav('home');await wait(p,act('fromHome'));await click(p,'[data-action=fromHome][data-i="1"]')
+ await settle();await expect(p,act('save'),'保存书案')
+ await step(p,'save');await expect(p,act('save'),'已收藏')
+ assert.deepEqual((await desk()).works.map(w=>w.style).sort(),[0,1])
+ await click(p,'[data-kind=card]');await step(p,'flip');await settle()
+ await nav('check');await expect(p,'.fromStudio','明信片背面')
+ await step(p,'checkCurrent');await expect(p,'#progressSummary','检查完成',90000)
+ await expect(p,'#findings','明信片背面');await step(p,'back');await settle()
+ assert.equal(await p.locator('#showcase img').getAttribute('data-use'),'back')
+ await step(p,'flip');await settle();await step(p,'check')
+ await expect(p,'#progressSummary','2/2',90000)
+ await click(p,'.checkThumb[data-index="0"]');await step(p,'back')
+ if(await p.locator('dialog[open]').count())await okDialog(p)
+ await settle()
+ assert.equal(await p.locator('#showcase img').getAttribute('data-use'),'back')
+ await step(p,'copy');await expect(p,act('save'),'已收藏')
+ assert.equal((await desk()).works.length,3)
+ assert.deepEqual(app.errors,[])
+ console.log('PASS continuity, both entrances, new art with same plan, form refresh, independent variants, poster publishing, guest ticket, both check paths and original side')
+}finally{
+ if(resource)await post(resource,{action:'erase',confirm:true}).catch(()=>{})
+ await app.close()
+}

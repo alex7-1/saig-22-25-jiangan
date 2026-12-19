@@ -1,0 +1,260 @@
+/* 街巷路签与入场票 */
+/* 明暗变量：亮色为原值，暗色在 html[data-theme="dark"] 下换用（由 tokenize.cjs 生成，可手调暗色值） */
+:root{--bg-1b5045:#1b5045;--bg-95331f:#95331f;--bg-ede6d5aa:#ede6d5aa;--bg-fffdf6de:#fffdf6de;--ln-aca38b:#aca38b;--ln-d5c7a6:#d5c7a6;--sh-40240e1a:#40240e1a;--tx-204838:#204838;--tx-6b6b5c:#6b6b5c;--tx-955127:#955127;--tx-fffaf0:#fffaf0}
+:root[data-theme="dark"]{--bg-1b5045:#1b5045;--bg-95331f:#95331f;--bg-ede6d5aa:#1d1a13aa;--bg-fffdf6de:#1d1d1ade;--ln-aca38b:#595341;--ln-d5c7a6:#4c422c;--sh-40240e1a:#40240e1a;--tx-204838:#b4d9c8;--tx-6b6b5c:#babaac;--tx-955127:#ebaa86;--tx-fffaf0:#fffaf0}
+#mast .ticketLink{display:flex;align-items:center;font-size:14px;min-height:44px;gap:6px;white-space:nowrap}
+#mast .ticketLink[aria-current]{text-decoration:underline;text-underline-offset:6px}
+@media(min-width:801px) and (max-width:932px),(max-width:375px){#mast .ticketLink svg{display:none}}
+@media(max-width:440px){#mast .ticketLink{font-size:13px;gap:4px}}
+#mast .ticketLink,#guestTop .ticketLink{color:var(--red);font-weight:600;letter-spacing:.015em}
+#guestTop .ticketLink{font-size:15px;margin-left:auto}
+#guestTop{padding-block:12px}
+#mast .mastEnd .ib{min-height:40px}
+@media(min-width:801px) and (max-width:1130px){
+ #mast .mastInner{gap:9px}
+ #mast .brand{gap:6px}
+ #mast .brand strong{font-size:26px}
+ #mast nav{gap:clamp(11px,1.8vw,20px)}
+ #mast nav a{letter-spacing:0;font-size:15px;gap:4px}
+ #mast .mastEnd{gap:10px}
+ #mast .deskLink{gap:5px;letter-spacing:0}
+}
+@media(min-width:801px) and (max-width:932px){
+ #mast .mastEnd .deskLink svg{display:none}
+ #mast .mastInner nav{gap:14px}
+ #mast .mastInner nav a svg{display:none}
+}
+@media(max-width:800px){
+ #mast .mastEnd{gap:13px}
+ #mast .deskLink{gap:5px;letter-spacing:0;font-size:14px}
+ #mast .mastEnd .ib{padding:0 0 0 5px;width:32px}
+}
+@media(max-width:440px){
+ #mast .mastInner{gap:6px}
+ #mast .deskLink:not(.ticketLink) svg{display:none}
+ #mast .brand{gap:7px}
+ #mast .brand strong{letter-spacing:.04em}
+ #mast .mastEnd{gap:10px}
+ #mast .deskLink{font-size:13px}
+ #mast .mastEnd .ib{border:0;width:30px;padding:0}
+}
+@media(max-width:365px){
+ #mast .ticketLink svg{display:none}
+ #mast .mastEnd{gap:8px}
+ #mast .brand img{width:26px;height:26px}
+ #mast .brand strong{font-size:22px}
+}
+.ticketTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ticketTools .btn{font-size:15px;min-height:45px;padding:10px 6px;gap:6px;letter-spacing:0}
+.ticketHint{margin:10px 0 0;color:var(--quiet);font-size:13px}
+.ticketBook{max-width:980px;padding-bottom:38px}
+.stubList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:20px;margin-top:16px}
+.stub{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--radius);box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.stubContent{flex:1}
+.stubBody{display:grid;gap:12px;padding:20px 20px 0;line-height:1.55;height:100%;overflow-wrap:anywhere}
+.stubBody>span,.stubBody strong{display:flex;align-items:center;gap:8px;font-size:14px}
+.stubBody .stubTitle{justify-content:space-between;align-items:flex-start}
+.stubTitle b{font:600 20px/1.5 var(--song)}
+.stubBody svg,.stubBody .pill{flex:none}
+.stubBody strong{font-size:15px;color:var(--red);border-top:1px dashed var(--line);padding:12px 0;min-height:52px;align-self:end}
+.stub .text-btn{position:absolute;right:13px;bottom:4px;min-height:44px;padding:7px;font-size:14px;color:var(--quiet)}
+.stub .empty{padding:24px 18px 62px}
+.stub .waiting{min-height:175px}
+@media(max-width:355px){.ticketTools .btn{font-size:14px;gap:3px}.stubBody{padding:16px 14px 0}}
+/* 一路走读 */
+.tripDialog .tripIntro{margin-bottom:14px}
+.tripDialog .beginTrip{flex-direction:row-reverse;min-height:48px}
+.tripDialog .shortcutTitle{font:500 15px/1.5 var(--song);color:var(--quiet);margin:19px 0 8px}
+.walkBar,.walkBar ol,.walkBar li,.walkBar i,.pressTrail,.reviewRow,.reviewRow span,.reviewHeadline,.reviewMain,.reviewFoot,.walkReview .titleLine,.studioAccount .ticketLink{display:flex;align-items:center}
+.walkBar{gap:16px;margin:12px 0 6px;padding:4px 12px;border-block:1px solid var(--ln-d5c7a6);background:var(--bg-ede6d5aa);color:var(--tx-6b6b5c)}
+.walkBar ol{list-style:none;padding:0;margin:0 auto 0 0;gap:14px}
+.walkBar li{gap:6px;white-space:nowrap;line-height:1.35;font-size:14px}
+.walkBar i{font:normal 13px/1 Georgia,serif;width:21px;height:21px;border-radius:50%;border:1px solid var(--ln-aca38b);justify-content:center}
+.walkBar [aria-current]{color:var(--red);font-weight:600}
+.walkBar [aria-current] i{color:var(--paper);background:var(--red);border-color:var(--red)}
+.walkBar .passed{color:var(--accent)}
+.walkBar .passed i{border-color:var(--accent)}
+.walkBar .quitWalk{min-height:40px;font-size:14px;color:var(--quiet);letter-spacing:0}
+.walkBar .walkNext{min-height:40px;padding:7px 12px;color:var(--paper);background:var(--accent);border:0}
+.walkMake{margin-top:14px}
+.press .pressTrail{font-size:14px;min-height:38px;justify-content:space-between;gap:12px}
+.pressTrail .text-btn{font-size:14px;min-height:40px;line-height:1.2;flex-shrink:0}
+.pressTrail #pressPlace{color:var(--quiet);text-align:center;line-height:1.25}
+.pressTrail #pressPlace:empty{margin-left:auto}
+.press .studioAccount .ticketLink{color:var(--red);font-size:14px;gap:5px;min-height:42px}
+.walkReview{max-width:980px;padding-bottom:24px}
+.walkReview .titleLine{padding:18px 0;justify-content:space-between}
+.walkReview .titleLine h1{font:400 32px/1.3 var(--pen)}
+.reviewPaper{display:grid;grid-template-columns:1fr 1fr;padding:32px;gap:34px;background:var(--paper)}
+.reviewPreview{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere;min-width:0}
+.reviewPreview button{position:relative;padding:0;border:0;border-radius:2px;box-shadow:0 6px 20px var(--sh-40240e1a);background:transparent;max-width:100%;margin-bottom:6px}
+.reviewPreview svg{position:absolute;bottom:5px;right:5px;padding:6px;background:var(--bg-fffdf6de);color:var(--ink);box-sizing:content-box;border-radius:24px}
+.reviewPreview img{display:block;max-height:450px;max-width:100%;width:auto;object-fit:contain}
+.reviewPreview small,.reviewHeadline small{font-size:13px;color:var(--quiet)}
+.reviewPreview b{font:600 19px/1.4 var(--song)}
+.reviewPaper #reviewResult{align-self:center;min-width:0}
+.reviewHeadline,.reviewRow,.reviewFoot{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reviewHeadline h2{font:500 24px/1.3 var(--song);color:var(--accent)}
+.reviewHeadline{margin-bottom:14px}
+.reviewRow{padding:13px 0;border-top:1px dashed var(--line);font-size:15px}
+.reviewRow b{font-weight:500}
+.reviewRow span{color:var(--accent);gap:5px}
+.reviewRow span.warn{color:var(--tx-955127)}
+.reviewNote{font-size:14px;color:var(--quiet);margin:5px 0 16px}
+.reviewMain{gap:12px}
+.reviewMain .btn{flex:1}
+.reviewFoot{margin-top:12px}
+.pieceLarge{display:block;max-width:100%;max-height:72vh;margin:auto}
+@media(max-width:800px){
+ .walkBar{margin-top:5px;gap:8px;padding:3px 8px}
+ .walkBar ol{gap:12px}
+ .walkBar li{font-size:13px;gap:4px}
+ .walkBar i{width:17px;height:17px;font-size:12px}
+ .walkBar i svg{width:12px}
+ .walkBar .quitWalk{font-size:13px}
+ .walkBar .walkNext{font-size:14px;padding:6px 10px;letter-spacing:0}
+ .walkBar .walkNext svg{display:none}
+ .press .pressTrail{min-height:38px;gap:8px}
+ .press .pressTrail .text-btn{font-size:13px;min-height:38px;gap:4px}
+ .press .pressTrail+.studioTop{padding-top:2px}
+ .walkReview .titleLine{padding:8px 0 12px}
+ .walkReview .titleLine h1{font-size:26px}
+ .reviewPaper{grid-template-columns:1fr;gap:12px;padding:18px}
+ .reviewPreview{gap:3px}
+ .reviewPreview img{max-height:min(28vh,245px)}
+ .reviewPreview b{font-size:17px}
+ .reviewRow{font-size:14px;padding-block:9px}
+ .reviewHeadline{margin-bottom:9px}
+ .reviewHeadline h2{font-size:20px}
+ .reviewNote{font-size:13px;margin:4px 0 12px}
+ .reviewFoot{margin-top:6px}
+ .reviewMain .btn{padding-inline:7px;font-size:14px;white-space:normal;line-height:1.3;letter-spacing:0;gap:5px}
+ .reviewFoot .text-btn{font-size:14px}
+}
+@media(max-width:433px){
+ .press .walkBar{margin-inline:-8px}
+ .press .walkBar ol{gap:6px}
+ .press .walkBar li{font-size:12px}
+ .press .walkBar .walkNext{padding:6px 9px}
+}
+@media(max-width:375px){
+ .press .walkBar li:not([aria-current]) i{display:none}
+ .press .walkBar ol{gap:9px}
+ .reviewMain svg{display:none}
+}
+html body .walkBar .walkNext{color:var(--tx-fffaf0);background:var(--accent);text-decoration:none}
+html body .reviewMain .btn.red{background:var(--bg-95331f);color:var(--tx-fffaf0)}
+.reviewPreview small{display:flex;align-items:center;gap:12px}
+.reviewPreview .miniZoom{display:inline-flex;align-items:center;min-height:36px;font-size:13px;gap:4px;padding:2px;box-shadow:none;background:none;margin:0}
+.reviewPreview .miniZoom svg{position:static;width:15px;height:15px;background:none;padding:0}
+html body .home .overline .coverLanguage{margin-left:10px;font:400 14px/1.3 var(--font-ui);text-transform:none;min-height:36px;gap:4px;letter-spacing:0;color:var(--tx-204838)}
+html body .home .overline .coverLanguage svg{width:16px}
+html[lang=en] .banner h1,html[lang=en] .walkReview .titleLine h1,html[lang=en] .desk h1,html[lang=en] .ticketBook h1{font-family:Georgia,serif;letter-spacing:-.02em}
+html[lang=en] .banner .overline{letter-spacing:.045em}
+html[lang=en] .banner h1 em{font-family:var(--pen)}
+html[lang=en] .pressEnglish .pattern b{white-space:normal;overflow-wrap:anywhere;line-height:1.28;letter-spacing:0}
+html[lang=en] .pressEnglish .pattern{height:auto;align-self:start}
+html[lang=en] .pressEnglish .sectionHead{gap:10px;align-items:center}
+html[lang=en] .pressEnglish .sectionHead>*{min-width:0;white-space:normal;line-height:1.3;text-align:left}
+html[lang=en] .pressEnglish #activePatternLabel{text-align:right}
+html[lang=en] .pressEnglish .fileBar{flex-wrap:wrap}
+html[lang=en] .albumTiles b{letter-spacing:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+html[lang=en] .albumLabel strong{overflow-wrap:anywhere;white-space:normal;text-align:left}
+html[lang=en] .albumLabel em{flex-shrink:0}
+html[lang=en] .press .stageLegend{letter-spacing:0;gap:4px}
+html[lang=en] .press #sizeNote{letter-spacing:0;line-height:1.4}
+html[lang=en] .tourHeading .walkMake{white-space:normal;letter-spacing:0}
+@media(max-width:800px){
+ html body .press{display:flex;flex-direction:column}
+ html body .press .pressTrail.trailBelow,html body .press .walkBar+.pressTrail{order:2;margin:8px 0}
+ html body .press .pressTrail:not(.trailBelow)+.studioTop{padding-top:2px}
+ html body .press .walkBar+.pressTrail+.studioTop{padding-top:3px}
+ html body .press .walkBar{margin:0 -6px 5px;padding-block:2px}
+ html body .press .walkBar .passed a{padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+ html body .press .walkBar .quitWalk{min-height:38px}
+ html body .press .walkBar .walkNext{min-height:38px}
+ html body .press:has(.walkBar),html body .press:has(.pressTrail:not(.trailBelow)){--slot:10px}
+ html body .press:has(.walkBar) .case,html body .press:has(.pressTrail:not(.trailBelow)) .case{padding-block:14px 10px}
+ html body .press:has(.walkBar) .stageLegend,html body .press:has(.pressTrail:not(.trailBelow)) .stageLegend{margin-top:9px;padding-top:8px}
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))) #showcase{height:clamp(115px,min(31svh,70vw,100svh - 623px + (480px - min(480px,100vw))*.2 - env(safe-area-inset-bottom,0px)),282px)}
+ html[lang=en] .pressEnglish .studioDraw{gap:7px}
+ html[lang=en] .pressEnglish #theme{font-size:13px}
+ html[lang=en] .pressEnglish .kindButton{font-size:13px;gap:4px}
+ html[lang=en] .pressEnglish .primaryActions button{letter-spacing:0}
+ html[lang=en] .pressEnglish .pattern b{font-size:12px}
+ html[lang=en] .pressEnglish .pattern span{max-height:68px}
+ html[lang=en] .pressEnglish .studioDraw .drawEntry{padding-inline:7px}
+ html[lang=en] .pressEnglish .inscriptionDrawer [data-set=edition] button{letter-spacing:0;font-size:13px}
+ html[lang=en] .pressEnglish .pressTrail{gap:6px}
+ html[lang=en] .pressEnglish #pressPlace{font-size:12px}
+ html[lang=en] .home .banner h1{font-size:clamp(32px,9vw,44px)}
+ html[lang=en] .home .titleLine{gap:8px}
+ html[lang=en] .home .titleLine h2{font-size:18px}
+ html[lang=en] .home .homeArtActions{gap:10px}
+ html[lang=en] .home .folioDesc{overflow-wrap:anywhere;white-space:normal}
+ html[lang=en] .home .folioDesc>*{line-height:1.4;white-space:normal}
+}
+@media(max-width:800px) and (max-height:740px){
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))){--slot:8px}
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))) .case{padding-block:10px 8px}
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))) #showcase{height:clamp(108px,min(27svh,100svh - 555px),185px)}
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))) .pattern span{max-height:53px}
+}
+@media(max-width:385px){
+ html[lang=en] .pressEnglish .pattern b{font-size:11px}
+ html[lang=en] .pressEnglish .sectionHead{font-size:12px}
+ html[lang=en] .pressEnglish .studioDraw .drawEntry svg{display:none}
+ html[lang=en] .pressEnglish #pressPlace{max-width:38vw}
+ html[lang=en] .pressEnglish .primaryActions .getPiece{font-size:13px;gap:3px}
+ html[lang=en] .pressEnglish .primaryActions .getPiece svg{width:25px;padding-right:3px}
+ html body .home .overline .coverLanguage{margin-left:2px;font-size:13px}
+}
+html body .press .pressHead .walkBar .walkNext{background:var(--bg-1b5045);--plate:var(--bg-1b5045);border:none;text-decoration:none}
+html body .press .toolsPad > :is(.choosePattern,.toolStrip,.primaryActions,.fileBar){order:-1}
+@media(min-width:801px){
+ .pressHead:has(.walkBar){display:flex;align-items:center;margin-top:9px;gap:22px}
+ .press .pressHead .walkBar{margin:0;flex:1}
+ .press .pressHead .walkBar+.pressTrail #pressPlace{display:none}
+ .press .pressHead .walkBar+.pressTrail{gap:20px}
+}
+@media(min-width:801px) and (max-height:850px){
+ html body .press .studioTop{padding-block:10px}
+ html body .press .toolsPad{gap:10px}
+ html body .press .choosePattern{gap:8px}
+}
+@media(max-width:800px){
+ .press .pressHead{display:contents}
+ html body .press:has(.walkBar) .studioTop,html body .press:has(.pressTrail:not(.trailBelow)) .studioTop{padding-top:3px}
+}
+@media(max-width:800px) and (max-height:625px){
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))){--slot:6px}
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))) .case{padding-block:6px 5px}
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))) .stageLegend{padding-top:3px;margin-top:3px}
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))) .pattern span{max-height:41px}
+ html body .press:is(:has(.walkBar),:has(.pressTrail:not(.trailBelow))) #showcase{height:99px}
+}
+@media(max-width:800px){
+ .walkReview .titleLine{padding-block:3px}
+ .walkReview .reviewPaper{padding:12px 16px}
+ .walkReview .reviewPreview img{max-height:min(24svh,210px)}
+ .walkReview .reviewPreview button:not(.miniZoom){margin-bottom:3px}
+ .walkReview .reviewFoot{margin-top:4px}
+ .walkReview .reviewNote{margin-bottom:9px}
+}
+/* 留出正式站的悬浮入口，插画标记与选中画稿不被遮挡。 */
+@media(max-width:800px){
+ html body .home .banner>.artmark{right:45px}
+ html body .press .sectionHead{padding-right:34px}
+ html body .press .stageLegend{padding-right:30px}
+ html body .press .stageLegend .artmark{white-space:nowrap}
+ .walkReview .waiting{min-height:145px}
+ .walkReview .reviewPreview:has(.object){min-height:110px}
+ .walkReview .reviewPreview .object{width:80px;height:80px}
+}
+@media(max-width:385px){
+ html[lang=en] body .press .sectionHead #activePatternLabel{display:none}
+ html body .press .stageLegend{padding-right:22px}
+ html body .press .stageLegend #sizeNote{font-size:10px}
+}
+/* 暗色补丁：底色在暗色下变浅的按钮，文字改深色；印章保持朱红。 */
+html[data-theme="dark"] body .walkBar .walkNext{color:var(--surface)}

@@ -1,0 +1,165 @@
+/* 网页工作台。产品图取自实际排版，净裁框仍由成品尺寸和出血计算。 */
+.press{--slot:14px;max-width:1220px}
+.press .studioTop,.press .themeEntry,.studioDraw,.press .sectionHead,.press .sectionHead button,.press .toolBtn,.getPiece,.savePiece{display:flex;align-items:center}
+.press .studioTop{padding:18px 0;gap:16px}
+.press .studioBrand{display:none}
+.press .studioTop h1{font:500 24px/1.4 var(--font-serif)}
+.press .themeEntry{flex:1;min-width:0;max-width:310px;gap:0;position:relative}
+.press #theme{font:400 16px/1.4 var(--font-ui);height:40px;padding:0 36px 0 12px;min-height:0;color:var(--ink);background:var(--surface)}
+.press .themeEntry .ib{position:absolute;right:0;width:34px;height:100%}
+.press .studioDraw{margin-left:auto;gap:14px}
+.press .studioDraw .drawEntry{border:1px solid var(--border);background:transparent;color:var(--ink);font:400 14px/1.4 var(--font-ui);gap:5px;height:40px;min-height:0;padding:0 14px}
+.press .studioDraw .drawEntry:hover,.press .savePiece:hover{color:var(--rust-hover);border-color:var(--rust-hover)}
+.press .pressLayout{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(345px,1fr);align-items:start;gap:28px}
+.press .pressBody,.press .toolsPad,.press .choosePattern{display:flex;flex-direction:column;gap:var(--slot);min-width:0;padding:0}
+.press .choosePattern{gap:8px}
+.press .kindShelf,.press .toolStrip,.press .patternGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;background:var(--surface);border:1px solid var(--hairline)}
+.press .kindButton,.press .toolBtn{display:flex;justify-content:center;align-items:center;gap:6px;position:relative;height:42px;width:100%;padding:0;background:transparent;border:0;box-shadow:none;font:400 14px/1.4 var(--font-ui);color:var(--ink)}
+.press .kindButton:not(:last-child),.press .toolBtn:not(:last-child){border-right:1px solid var(--hairline)}
+.press .toolStrip{position:relative;display:block;border:0;background:transparent;--cell:calc(100% / 3);--row:42px}
+.press .toolStrip:has([hidden]){--cell:50%}
+.press .proofTools{position:absolute;inset:0 0 auto var(--cell);display:flex}
+.press .proofTools .toolBtn{flex:1}
+.press .toolStrip .toolBtn{border:1px solid var(--hairline);background:var(--surface);height:var(--row);cursor:pointer}
+.press .proofTools .toolBtn{border-left:0}
+.press #moreDesign{margin:0;padding:0;border:0;scroll-margin-bottom:76px}
+.press #moreDesign summary{display:flex;width:var(--cell);list-style:none;font-weight:400}
+.press #moreDesign summary::-webkit-details-marker{display:none}
+.press #moreDesign[open] summary{color:var(--rust)}
+.press .toolBtn:hover,.press .kindButton:hover{color:var(--rust)}
+.press .toolBtn .icon{width:15px;height:15px}
+.press .kindButton:not([aria-pressed=true]){color:var(--muted)}
+.press .kindButton[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--rust)}
+.press .case{background:var(--surface);border:1px solid var(--hairline);padding:28px 40px 24px}
+.press .case:before{content:none}
+.press #showcase{height:clamp(345px,min(36vw,57vh),535px);position:relative;padding:0;display:flex;align-items:center;justify-content:center}
+.press .measurement{position:absolute;font:400 11px/1.4 var(--font-mono);color:var(--muted);letter-spacing:1px;writing-mode:vertical-rl;user-select:none}
+.press .measurement:first-child{left:-26px}
+.press .measurement:last-child{right:-26px}
+.press .actual .workpiece:is(.card,.back){width:min(100%,140.95cqh);box-shadow:none;transform:none;background:var(--well-art)}
+.press .actual .workpiece.magnet{width:min(86%,94cqh);transform:none;box-shadow:0 0 0 4px var(--ground)}
+.press .actual .workpiece.magnet:after{content:none}
+.press .case .surface{background:var(--well-art)}
+@keyframes printUncover{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){.press .surface img[src]{animation:printUncover 680ms cubic-bezier(.22,1,.36,1) both}}
+.press .stageLegend{width:100%;gap:6px;flex-wrap:wrap;padding:10px 0 0;margin-top:14px;border-top:1px solid var(--hairline);font-size:12px;color:var(--muted)}
+.press #sizeNote{font-family:var(--font-mono);color:var(--ink);letter-spacing:.5px}
+.press .stageLegend .artmark{display:inline-flex;align-items:center;gap:4px;padding:0;background:transparent;color:var(--muted);font:400 11px/1.4 var(--font-ui)}
+.press .stageLegend .artmark:before{content:"";width:6px;height:6px;background:var(--rust)}
+.press .sectionHead{justify-content:space-between;gap:8px;color:var(--muted);font:400 13px/1.4 var(--font-ui)}
+.press .sectionHead button{gap:5px;min-width:0;padding:4px 0;margin:-4px 0;color:inherit;line-height:1.4}
+.press .sectionHead button:hover{color:var(--rust)}
+.press #activePatternLabel{flex-shrink:0}
+.press .patternGrid{gap:8px;padding:8px}
+.press .pattern{display:flex;flex-direction:column;gap:5px;align-items:stretch;min-width:0;text-align:left;color:var(--muted)}
+.press .pattern span{margin:0;width:100%;max-width:none;aspect-ratio:16/10;padding:0;background:var(--well-thumb);border:1px solid transparent;box-shadow:none;transition:padding 160ms ease,border-color 160ms ease}
+.press .pattern span img{height:100%;width:100%;object-fit:cover;mix-blend-mode:normal;aspect-ratio:auto}
+.press .pattern b{font:400 13px/1.4 var(--font-ui);letter-spacing:0;margin:0;white-space:normal;overflow-wrap:anywhere}
+.press .pattern:hover span{border-color:var(--border)}
+.press .pattern[aria-pressed=true] span{padding:4px;border-color:var(--ink);box-shadow:none;background:var(--surface)}
+.press .pattern[aria-pressed=true]{color:var(--ink)}
+.press .inscriptionDrawer{border:1px solid var(--hairline);margin-top:var(--slot);background:var(--surface);padding:12px 14px}
+.press #moreDesign input{background:var(--ground);border-color:var(--border);font-family:var(--font-serif);font-size:16px}
+.press #moreDesign .field{margin:0 0 10px}
+.press #moreDesign .field.bottom{margin:0}
+.press #moreDesign .chips button{font-size:13px;font-weight:400;padding:6px 3px;min-height:34px}
+.press .finishType{display:none}
+.press .primaryActions{display:grid;grid-template-columns:1fr 35%;gap:8px}
+.press .fileBar [data-action=copy][hidden]{display:none}
+.press .fileBar:has([data-action=copy]:not([hidden])){flex-wrap:wrap}
+@media(max-width:390px){
+ .press .fileBar:has([data-action=copy]:not([hidden])) .icon{display:none}
+}
+.press .savePiece,.press .getPiece,.press .finishType{height:46px;justify-content:center;gap:6px;border:1px solid var(--border);font:400 15px/1.4 var(--font-ui);color:var(--ink);background:transparent}
+.press .getPiece,.press .finishType{background:var(--ink);border-color:var(--ink);color:var(--surface);font-size:14px;gap:5px}
+.press .getPiece .icon{width:15px;height:15px}
+.press .getPiece:hover,.press .finishType:active{background:var(--rust);border-color:var(--rust)}
+.press .fileBar{display:flex;justify-content:space-between;gap:4px;padding:0}
+.press .fileBar .text-btn{color:var(--ink);font-size:13px}
+.press .extras{border-top:1px solid var(--hairline);padding-top:6px;font-size:12px}
+.press .extras .text-btn{font-size:12px;gap:4px}
+.press .extras small,.press .exampleThemes .text-btn{font:400 12px/1.4 var(--font-ui);color:var(--muted)}
+.press .exampleThemes{gap:4px 10px;justify-content:space-between}
+.press .text-btn:hover,.press .exampleThemes .selected{color:var(--rust)}
+.press .pressFine{font-size:12px;color:var(--muted)}
+.press .studioAccount:empty{display:none}
+body:has(.press) #toasts .toast:not(.error){pointer-events:none}
+@media(max-width:800px){
+ body:has(.press) #toasts{bottom:auto;top:calc(65px + env(safe-area-inset-top,0px))}
+ body:has(.press) #toasts .toast:not(.error){padding:8px 14px}
+}
+@media(max-width:800px){
+ body:has(.press) .mastInner{height:0}
+ body:has(.press) .mastInner>.brandLink{display:none}
+ .press{width:100%;max-width:480px;padding:0 16px 16px}
+ .press .studioTop{padding:12px 16px;margin:0 -16px var(--slot);border-bottom:1px solid var(--hairline);gap:8px}
+ .press .studioBrand{display:inline-flex;font:400 18px/1 var(--font-ui);letter-spacing:.5px;color:var(--rust);flex-shrink:0}
+ .press .studioTop h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .press .themeEntry{max-width:none}
+ .press #theme{height:30px;font-size:12px;color:var(--muted);padding:0 22px 0 0;background:transparent;border:1px solid transparent;text-overflow:ellipsis}
+ .press #theme:focus{border-bottom-color:var(--rust);box-shadow:none;color:var(--ink)}
+ .press .themeEntry .ib{width:24px;color:var(--muted)}
+ .press .themeEntry .ib .icon{width:14px}
+ .press .studioDraw{gap:10px;flex-shrink:0}
+ .press .studioDraw .drawEntry{font-size:12px;height:30px;padding:0 10px}
+ .press .studioDraw .drawEntry .icon{width:14px;height:14px}
+ .press .studioDraw .text-btn{font-size:12px;min-height:30px;color:var(--muted)}
+ .press .pressLayout{display:flex;flex-direction:column;gap:var(--slot)}
+ .press .pressBody,.press .toolsPad{width:100%;position:static}
+ .press .kindButton{height:36px;font-size:13px}
+ .press .case{padding:20px 26px 18px}
+ .press #showcase{height:clamp(158px,min(35svh,76vw,100svh - 612px + (480px - min(480px,100vw))*.2 - env(safe-area-inset-bottom,0px)),296px)}
+ .press .fileBar{margin-top:0}
+ .press .fileBar .text-btn{min-height:38px;gap:5px}
+ .press .fileBar [data-action=event]{color:var(--rust)}
+ .press .toolsPad .choosePattern{margin-top:0}
+ .press .measurement{font-size:10px}
+ .press .measurement:first-child{left:-18px}
+ .press .measurement:last-child{right:-18px}
+ .press .stageLegend{font-size:11px;line-height:1.4}
+ .press .sectionHead,.press .pattern b{font-size:12px}
+ .press .toolBtn{height:40px;font-size:13px}
+ .press .primaryActions{grid-template-columns:1fr 96px}
+ .press .inscriptionDrawer{padding:10px}
+ .press .toolStrip{--row:40px}
+ .press .finishType{display:block;width:100%;height:36px;margin-top:12px}
+ .press .studioAccount .mastEnd{gap:16px;margin-top:12px;justify-content:space-between}
+ .press .studioAccount .ib{border:0}
+}
+@media(max-width:374px),(max-width:800px) and (max-height:780px){
+ .press{--slot:10px}
+ .press .case{padding:15px 24px 12px}
+ .press #showcase{height:clamp(130px,min(29svh,100svh - 568px + (480px - min(480px,100vw))*.2),230px)}
+ .press .fileBar{margin-top:-4px}
+ .press .pattern span{max-height:76px}
+ .press .stageLegend{margin-top:10px;padding-top:8px}
+ .press #sizeNote{letter-spacing:0}
+ .press .studioDraw{gap:6px}
+ .press .studioDraw .drawEntry{padding:0 7px}
+}
+@media(max-width:350px){
+ .press .stageLegend,.press .stageLegend .artmark{font-size:10px}
+ .press .stageLegend{gap:3px}
+ .press .studioDraw .drawEntry .icon{display:none}
+ .press .fileBar .text-btn{font-size:12px;gap:3px}
+ .press .fileBar .icon{width:15px;height:15px}
+ .press .fileBar:has([data-action=copy]:not([hidden])) .text-btn{min-width:0}
+}
+@media(max-height:700px) and (max-width:800px){
+ .press{--slot:8px}
+ .press .studioTop{padding-block:8px}
+ .press .case{padding-block:8px}
+ .press #showcase{height:clamp(100px,min(26svh,100svh - 499px),180px)}
+ .press .stageLegend{padding-top:4px;margin-top:5px}
+ .press .pattern span{max-height:60px}
+ .press .choosePattern{gap:6px}
+ .press .patternGrid{padding-block:6px}
+ .press .sectionHead button{padding-block:3px}
+ .press .studioDraw .drawEntry{height:32px}
+ .press .pattern b{font-size:11px}
+}
+@media(max-height:610px) and (max-width:480px){
+  .press #showcase{height:clamp(92px,calc(100svh - 471px),145px)}
+ .press .pattern span{max-height:42px}
+ .press .fileBar{margin-top:-5px}
+}

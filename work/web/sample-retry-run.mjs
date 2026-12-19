@@ -1,0 +1,40 @@
+import {kit,act,step,click,wait,expect} from './browser-kit.mjs'
+import assert from 'node:assert/strict'
+if(process.env.WEB_TEST_URL||process.env.NODE_ENV==='production')throw Error('仅供隔离测试')
+process.env.JIANGAN_PORT='32645'
+const app=await kit('sample-retry',{dynamic:true})
+try{
+ const p=await app.tab(390,844,{isMobile:true,hasTouch:true})
+ const hits=new Map()
+ let scans=0
+ await p.route('**/samples/*',r=>{
+   const key=new URL(r.request().url()).pathname.split('/').pop()
+   hits.set(key,(hits.get(key)||0)+1)
+   if(key==='blue.png'&&hits.get(key)<=2)return r.abort('connectionreset')
+   return r.continue()
+ })
+ await p.route('**/api/inspect',r=>++scans===2?r.abort('connectionreset'):r.continue())
+ await p.goto(app.host+'/#check',{waitUntil:'domcontentloaded'})
+ await step(p,'samples')
+ await wait(p,'.toast')
+ console.log('after drop',hits.size,hits.get('blue.png'),scans)
+ assert.equal(scans,0)
+ assert.equal(hits.get('blue.png'),2)
+ await step(p,'samples')
+ await expect(p,'#progressSummary','4/4',90000)
+ assert.equal(hits.size,4)
+ assert.equal(hits.get('blue.png'),3)
+ assert.equal([...hits.values()].reduce((a,b)=>a+b),6)
+ assert.equal(scans,4)
+ await expect(p,'#progressSummary','异常 1 件')
+ await click(p,'[data-index="1"]')
+ await step(p,'retryCheck')
+ await expect(p,'#progressSummary','4/4',90000)
+ await expect(p,'#progressSummary','画面检出 2 件')
+ assert(!((await p.innerText('#progressSummary')).includes('异常')))
+ assert.equal(scans,5)
+ assert.equal(await p.locator(act('retryCheck')).count(),0)
+ assert.equal(await p.locator('#checkList [data-index]').count(),4)
+ assert(!app.errors.length)
+ console.log('passed · 6 downloads, 5 checks, 4 images, 2 visible, no duplicates')
+}finally{await app.close()}

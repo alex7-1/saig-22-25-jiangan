@@ -1,0 +1,236 @@
+/* 江岸拾光网页版 · 主稿中的纸面、字级、直角分隔、尺寸标注与朱印色 */
+/* 明暗变量：亮色为原值，暗色在 html[data-theme="dark"] 下换用（由 tokenize.cjs 生成，可手调暗色值） */
+:root{--bg-24222280:rgba(36,34,34,.5);--bg-ffffff:#fff;--tx-203d36:#203d36;--tx-242222:#242222;--tx-ffffff:#fff}
+:root[data-theme="dark"]{--bg-24222280:#24222280;--bg-ffffff:#1d1d1d;--tx-203d36:#bfdbd3;--tx-242222:#e1dfdf;--tx-ffffff:#ffffff}
+html:root{
+ --ground:#f8f6f7;--surface:#fff;--ink:#242222;--muted:#777;--hairline:#eee;--border:#ddd;
+ --rust:#99413f;--rust-hover:#9a4543;--rust-active:#9a3c38;--seal:#c03a35;--well-art:#e3e0dc;--well-thumb:#e8e5e0;
+ --font-ui:Manrope,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei UI",sans-serif;
+ --font-serif:"Noto Serif SC","Songti SC","SimSun",serif;
+ --font-mono:ui-monospace,"SFMono-Regular",Menlo,Monaco,Consolas,monospace;
+ --bg:var(--ground);--paper:var(--surface);--deep:var(--ink);--accent:var(--ink);--red:var(--rust);--gold:var(--rust);
+ --quiet:#696565;--line:var(--hairline);--faint:var(--border);--wash:var(--ground);--jade:var(--ground);
+ --shadow:none;--sans:var(--font-ui);--song:var(--font-serif);--radius:0px;
+}
+/* 暗色：夜读墨纸。底色最深，卡片稍亮，朱色提亮到能当文字用。 */
+html:root[data-theme="dark"]{
+ color-scheme:dark;
+ --ground:#14120f;--surface:#1f1c18;--ink:#ece5d8;--muted:#b2a898;--hairline:#2f2a24;--border:#4a4238;
+ --rust:#e58b72;--rust-hover:#ec9a83;--rust-active:#da7c62;--seal:#f0766a;--well-art:#2a2620;--well-thumb:#2d2923;
+ --quiet:#bcb2a3;
+}
+html body:before{content:none}
+html body :is(.panel,button,input,textarea,select,dialog,.btn,.chips button,.choice,.pill,.note,.pattern span,.statusline,.toast,.meetTabs,.artmark,.empty,.checkThumb,.checkThumb img,.shelfItem img,.albumTiles img,.picBtn img,.listenBox,.questionChip,.guideNav,.inspectPicture img,.field,.deskInfo,.invite,.ticket,.tripIntro img,.sampleWay){border-radius:0}
+html body :is(button,input,textarea,select,a):focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+html body :is(input,textarea,select):not([type=checkbox],[type=radio],[type=file]){background:var(--surface);border-color:var(--border)}
+html body :is(input,textarea,select):focus{box-shadow:none;border-color:var(--rust)}
+html body input:is([type=checkbox],[type=radio]){accent-color:var(--rust)}
+html body .btn{font-family:var(--font-ui);letter-spacing:0;font-weight:400;background:var(--ink);color:var(--surface)}
+html body .btn.ghost,html body .btn.mist{background:var(--surface);color:var(--ink);border-color:var(--border)}
+html body .btn.red{background:var(--ink);color:var(--surface)}
+html body .btn:is(:active,:hover){background:var(--rust);color:var(--surface);box-shadow:none}
+html body .btn.ghost:is(:active,:hover){border-color:var(--rust);color:var(--rust);background:var(--surface)}
+html body .btn.danger{background:var(--rust);color:var(--surface)}
+html body .btn.ghost.danger{background:var(--surface);color:var(--seal)}
+html body .chips button{font-weight:400;border-color:var(--hairline);color:var(--quiet);background:var(--surface)}
+html body .chips button[aria-pressed=true]{color:var(--ink);border-color:var(--hairline);box-shadow:inset 0 -2px var(--rust)}
+html body .chips button:hover{border-color:var(--border)}
+html body .pill{background:var(--ground);color:var(--ink);border-color:var(--border)}
+html body .pill.warm,html body .attention{color:var(--rust)}
+html body :is(.note,.note.info,.deskInfo,.calSummary,.statusline,.meetNums,.artContext){background:var(--ground);border-color:var(--hairline);color:var(--ink)}
+html body .note:not(.info){border-left:2px solid var(--rust)}
+html .toast{background:var(--ink);box-shadow:none}
+html body dialog{background:var(--surface);box-shadow:none;border:1px solid var(--hairline)}
+html body dialog::backdrop{background:var(--bg-24222280)}
+html body :is(.drawEntry,.inkMain){background:var(--ink);color:var(--tx-ffffff)}
+html body .seasons button{border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+html body .seasons button[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--ink);box-shadow:inset 0 -2px var(--rust)}
+html body .inkHead :is(.inkOverline,.inkStatus){color:var(--rust)}
+html body .inkDot.on{background:var(--rust)}
+html body .inkDesk .artContext img{border-radius:0;box-shadow:none}
+html body .inkDesk :is(.inkFine,.inkCaption){color:var(--quiet)}
+html body .icon{stroke-width:1.75}
+html #mast,html #guestTop{border-bottom:1px solid var(--hairline);background:var(--ground)}
+html .mastInner{height:70px}
+/* 题字沿用原来的书法字库、墨色和印章，字级随站头与访客页调整。 */
+html .brand strong,html #guestTop .brand strong{color:var(--tx-203d36)}
+html .mastInner nav a{font:400 15px/1.4 var(--font-ui);letter-spacing:0;color:var(--quiet)}
+html .mastInner nav a[aria-current],html .mastInner nav a:hover{color:var(--rust)}
+html .mastInner nav a[aria-current]:after{background:var(--rust);bottom:0}
+html .mastEnd .deskLink{font-size:13px;font-weight:400}
+html body :is(.pageHead,.tourHead){border-top:0}
+html body :is(.pageHead,.tourHead) h1{font:500 27px/1.4 var(--font-serif);letter-spacing:.02em}
+html body .eyebrow{font-size:12px;letter-spacing:.08em;color:var(--rust)}
+html body .eyebrow:before,html .titleLine h2 i,html .readHeader h3:before{width:6px;height:6px;background:var(--rust)}
+html .footInner{color:var(--muted)}
+html body :is(.banner,.openBar,.folio,.folioImg,.folioDesc){border-radius:0;box-shadow:none}
+html .home .banner{margin-top:14px}
+html .home .bannerText{color:var(--tx-242222)}
+html .home .bannerActions .btn.red{background:var(--rust);box-shadow:none}
+html .home .openBar{background:var(--surface);border:1px solid var(--hairline);margin-top:14px}
+html .home .taskText small{color:var(--quiet)}
+html .home .folio{background:var(--surface);border-color:var(--hairline)}
+html .home .folioImg{background:var(--well-thumb)}
+html .home .folioDesc small{color:var(--rust)}
+html .desk .deskInfo{padding:10px 0}
+html .desk .shelf{padding:18px 22px;margin-top:14px;background:var(--surface);border:1px solid var(--hairline)}
+html .desk .titleLine{margin-bottom:12px;flex-wrap:wrap;gap:6px}
+html .desk .shelf h2{font-size:19px}
+html .desk .empty{color:var(--quiet);padding:17px 0;gap:6px}
+html .desk .empty svg{color:var(--rust);width:22px;height:22px}
+html .desk .shelfItem{padding:12px 0}
+html .desk .shelfItem img{aspect-ratio:16/10;width:100px;object-fit:cover}
+html .desk .shelfItem b{font-size:16px;overflow-wrap:anywhere}
+html .tour .tourIntro,html .tour .listener,html .tour .tourPaper,html .tour .guideNav{background:var(--surface);box-shadow:none}
+html .tour .tourHeading p,html .tour .spoken,html .tour .footnotes button{color:var(--ink)}
+html .tour .guideArt .vignette{mask-image:none;border-radius:0;transform:none;mix-blend-mode:normal}
+html .tour .guideArt .artmark{color:var(--quiet);bottom:-12px;right:0;background:var(--bg-ffffff)}
+html .tour .tourSpot[aria-current=true]{background:var(--ground);color:var(--rust);box-shadow:inset 2px 0 var(--rust)}
+html .tour .tourTail{border-top:0;border-bottom:1px solid var(--hairline);padding-block:10px}
+html .tour .listener .questionChip,html .tour .mobilePlaces{background:var(--ground);color:var(--ink);border:1px solid var(--hairline)}
+html .tour .listenBox{border-color:var(--border);background:var(--surface)}
+html .tour .spoken p.speaking{color:var(--rust);background:var(--ground);box-shadow:none}
+html .tour .footnotes{border-top-style:solid}
+html .tour .tourSpot{border-radius:0}
+html .meetings .draftSide,html .meetings .posterPane,html .meetings .joinTools,html .meetings .publicCopy{background:var(--surface);border-radius:0}
+html .meetings .draftSide #draftImage,html .meetings .posterButton img{transform:none;box-shadow:none;border:1px solid var(--hairline)}
+html .meetings .draftSide .readDraft{display:none}
+html .meetings .draftSide #draftCopy{color:var(--ink)}
+html .meetings .draftSide #draftMsg{position:static;transform:none;padding:0;box-shadow:none;background:none;max-width:100%;margin:0 auto;flex-wrap:wrap;justify-content:center;line-height:1.55}
+html .meetings .draftSide #draftMsg[hidden]{display:none}
+html .meetings .draftSide #draftMsg .text-btn{color:var(--rust)}
+html .meetings .draftSide:has(#draftMsg:not([hidden])) :is(#draftCopy,.row:has([data-action=polish])){display:none}
+html .meetings .draftSide:has(#draftMsg:not([hidden])) #draftImage{object-fit:contain;opacity:1;filter:none}
+html .meetings .picBtn img{aspect-ratio:16/10;object-fit:cover;border-radius:0}
+html .meetings .picBtn[aria-pressed=true] img{outline:1px solid var(--ink);outline-offset:-1px;padding:4px;box-shadow:none}
+html .meetings .picBtn b{font:400 13px/1.4 var(--font-ui)}
+html .meetings .meetTabs{background:var(--surface);border:1px solid var(--hairline);display:flex;gap:0}
+html .meetings .meetTabs button{flex:1;color:var(--muted);justify-content:center;letter-spacing:0;border:0;border-right:1px solid var(--hairline);font:400 14px/1.4 var(--font-ui)}
+html .meetings .meetTabs button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--rust)}
+html .meetings .meetNums b{font-family:var(--font-mono)}
+html .meetings .meetDetails .calHost{color:var(--rust)}
+html #guest .invite{--paperTone:var(--surface);--tint:var(--rust);box-shadow:none}
+html #guest .gHero h1{color:var(--ink)}
+html #guest .gHero p,html #guest #signup .consent,html #guest .calHead{color:var(--quiet)}
+html #guest .gImage img{mask-image:none;mix-blend-mode:normal}
+html #guest .gStatus span{font:400 13px/1.45 var(--font-mono);color:var(--ink)}
+html #guest .gStatus b{display:flex;align-items:center;gap:8px;font-size:17px}
+html #guest .gStatus b:before{content:"";width:6px;height:6px;background:var(--rust)}
+html #guest .ticket{background:var(--ground);border-color:var(--hairline)}
+html #guest .ticketCentre{border-color:var(--border)}
+html #guest .ticketCentre strong{font-family:var(--font-mono);font-size:28px}
+html #guest .ticketTrip{display:grid;gap:4px;text-align:left;color:var(--ink);font-size:14px;line-height:1.55;margin-top:3px;max-width:100%}
+html #guest .ticketTrip div{display:flex;align-items:baseline;gap:9px}
+html #guest .ticketTrip b{font-size:13px;font-weight:500;flex:none;color:var(--rust)}
+html #guest .ticketTrip span{overflow-wrap:anywhere}
+html .selfcheck .fromStudio{border:1px solid var(--hairline);background:var(--surface);display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:12px}
+html .selfcheck .fromStudio img{width:48px;height:48px;object-fit:cover}
+html .selfcheck .fromStudio div{flex:1;min-width:0;display:grid;gap:3px}
+html .selfcheck .fromStudio b{font:500 15px/1.35 var(--font-serif);overflow-wrap:anywhere}
+html .selfcheck .fromStudio small{font-size:12px;color:var(--muted)}
+html .selfcheck .statusLine{gap:4px 14px;flex:1}
+html .selfcheck #backSpot button{color:var(--rust);min-height:36px}
+html .selfcheck .dropzone{background:var(--surface);border:1px dashed var(--border)}
+html .selfcheck .dropzone p{color:var(--quiet)}
+html .selfcheck .dropzone .onTouch{display:none}
+html .selfcheck .checkThumb[aria-pressed=true]{background:var(--surface);border-color:var(--ink);box-shadow:none}
+html .selfcheck #enlargePicture,html .scopeView{background:var(--ground);border-radius:0}
+html .selfcheck .inspectPicture img{box-shadow:none}
+html .selfcheck .decisionLine{background:var(--ground);color:var(--quiet)}
+.findingStrip{display:none}
+@media(max-width:800px){
+ html:root{--gutter:16px}
+ html .mastInner{height:54px}
+ html #guestTop .brand strong{font-size:clamp(24px,7vw,27px)}
+ html .press .studioBrand{
+  align-items:center;gap:clamp(5px,1.8vw,9px);min-height:36px;white-space:nowrap;
+  font:400 clamp(18px,5.6vw,25px)/1 var(--pen);letter-spacing:.055em;color:var(--tx-203d36)
+ }
+ html .press .studioBrand::before{
+  content:"";width:1.12em;height:1.12em;background:url('/mark.svg') center/contain no-repeat;transform:rotate(-4deg)
+ }
+ /* 正式站另有双人同桌入口。把画稿、工具和操作行排在它前面，给固定底栏留出空间。 */
+ html .press .toolsPad > :is(.choosePattern,.toolStrip,.primaryActions,.fileBar){order:-1}
+ html .mastInner nav{height:auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);padding:0 0 env(safe-area-inset-bottom);box-shadow:none}
+ html .mastInner nav a{height:54px;font:400 11px/1.4 var(--font-ui);color:var(--muted);gap:3px}
+ html .mastInner nav a{min-width:0}
+ html .mastInner nav a .icon{width:18px;height:18px}
+ html .mastInner nav a[aria-current]:after{display:block;bottom:auto;top:0;left:20%;right:20%;border-radius:0}
+ html body:has(.mastInner nav){padding-bottom:calc(55px + env(safe-area-inset-bottom))}
+ html body :is(.pageHead,.tourHead){padding:14px 0}
+ html body :is(.pageHead,.tourHead) h1{font-size:24px}
+ html #foot{margin-top:16px}
+ html .home .taskLink{min-width:0}
+ html .home .taskText small{font-size:11px}
+ html .desk .shelf{padding:14px 16px}
+ html .desk .shelf h2{font-size:17px}
+ html .desk .empty{padding:12px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;text-align:left;border-top:1px solid var(--hairline)}
+ html .desk .empty>svg{grid-row:span 2}
+ html .desk .empty h3{font-size:15px}
+ html .desk .empty .muted{font-size:12px}
+ html .tour .tourIntro{padding-top:48px}
+ html .tour .tourHeading .eyebrow{position:absolute;top:-31px;left:0;white-space:nowrap}
+ html .tour .tourHeading h2{margin-top:0}
+ html .tour .guideArt{align-self:center;max-width:145px;width:35%;margin-bottom:12px}
+ html .tour .guideArt .artmark{bottom:-17px}
+ html .tour .tourTail{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ html .tour .tourTail>.row{display:contents}
+ html .tour .tourTail button{justify-content:center;min-height:38px;border:1px solid var(--border);text-align:center;font-size:13px;gap:4px;padding-inline:4px}
+ html .tour .tourTail [data-action=next]{grid-column:1/-1;border:0;justify-content:space-between;font-size:12px;color:var(--quiet);min-height:26px}
+ html .tour .tourTail .icon{flex-shrink:0}
+ html .tour .tourHeading .btn{padding-inline:10px;min-width:0}
+ html .tour.foreign .tourHeading h2{overflow-wrap:anywhere}
+ html .meetings .eventBuilder{display:flex;flex-direction:column;gap:14px}
+ html .meetings .eventBuilder>*{width:100%;min-width:0}
+ html .meetings .draftSide{position:relative;top:auto;order:-1;display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 14px;padding:14px;align-items:center}
+ html .meetings .draftSide .posterBox{grid-column:1;grid-row:1/6;min-height:0;margin:0;align-self:start}
+ html .meetings .draftSide:has(#draftMsg:not([hidden])) #draftImage{aspect-ratio:1/1}
+ html .meetings .draftSide #draftMsg{margin:0;justify-content:flex-start;column-gap:12px;row-gap:0;font:500 14px/1.5 var(--font-serif)}
+ html .meetings .draftSide #draftImage{width:100%;max-width:100%;min-width:0}
+ html .meetings .draftSide h2{font:500 16px/1.4 var(--font-serif)}
+ html .meetings .draftSide .row{flex-wrap:wrap;gap:4px}
+ html .meetings .draftSide .text-btn{font-size:12px;min-height:30px}
+ html .meetings .draftSide .row:has([data-action=polish]){margin-top:0}
+ html .meetings .draftSide .row h3{display:none}
+ html .meetings .draftSide #draftCopy{font:400 13px/1.6 var(--font-ui);margin:0;overflow-wrap:anywhere}
+ html .meetings .draftSide:has(.readDraft[aria-expanded=false]) #draftCopy{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ html .meetings .draftSide:has(#draftMsg[hidden]) .readDraft{display:inline-flex;justify-self:start;color:var(--rust)}
+ html .meetings .draftSide small{font-size:11px;color:var(--muted)}
+ html .meetings .eventForm .field{margin-bottom:12px}
+ html .meetings .eventForm fieldset .chips button{font-size:13px;padding:8px 4px;gap:4px}
+ html .meetings .meetTabs button{font-size:13px;min-height:40px;padding-inline:0}
+ html #guestTop{padding:12px 0;height:54px}
+ html #guest{padding-top:14px}
+ html #guest .gHero{gap:14px;padding:16px}
+ html #guest .gHero h1{font-size:24px;text-wrap:balance;overflow-wrap:anywhere}
+ html #guest .gHero small{font-size:11px}
+ html #guest .gHero p{font-size:13px;line-height:1.6}
+ html #guest .gList>div{margin-top:8px}
+ html #guest .gList dd{font-weight:400}
+ html #guest .gBody{padding:12px 16px}
+ html .selfcheck .dropzone .onTouch{display:inline}
+ html .selfcheck .statusLine{flex-basis:100%}
+ html .selfcheck #progressSummary{gap:4px 10px}
+ html .selfcheck .dropzone .onPointer{display:none}
+ html .selfcheck #enlargePicture{min-height:154px;padding:10px}
+ html .selfcheck .inspectPicture img{max-height:206px}
+ .findingStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--hairline);margin:0 0 14px}
+ .findingStrip button{display:grid;gap:4px;justify-items:center;padding:8px 0;font:400 12px/1.4 var(--font-ui);color:var(--quiet)}
+ .findingStrip button+button{border-left:1px solid var(--hairline)}
+ .findingStrip b{display:flex;gap:4px;align-items:center;font-size:13px;font-weight:500;color:var(--ink)}
+ html .selfcheck .discovery .analyseRow:focus{outline:0;box-shadow:-2px 0 var(--rust);padding-left:10px}
+}
+@media(max-width:374px){
+ html:root{--gutter:12px}
+ html .meetings .draftSide{grid-template-columns:82px minmax(0,1fr);gap:4px 10px;padding:10px}
+ html .meetings .draftSide h2{font-size:14px}
+ html .meetings .eventForm fieldset .chips button .icon{display:none}
+ html .meetings .eventForm fieldset .chips button{font-size:12px}
+ html .meetings .meetTabs button{font-size:12px}
+ html .tour .tourHeading .eyebrow{font-size:10px}
+ html .tour .guideArt{width:29%}
+ html #guest .gStatus span{font-size:12px}
+}
+/* 暗色补丁：底色在暗色下变浅的按钮，文字改深色；印章保持朱红。 */
+html[data-theme="dark"] body :is(.drawEntry,.inkMain){color:var(--surface)}
+html[data-theme="dark"] .toast:not(.error){color:var(--surface)}

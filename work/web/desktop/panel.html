@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江岸拾光 · 画室管理</title>
+<link rel="icon" href="/mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f4efe2;color:#163f35;font-family:"Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75}button{font:inherit;cursor:pointer;min-height:44px;background:#1a5449;color:#fffaf0;border:1px solid transparent;border-radius:4px;padding:8px 20px;letter-spacing:.06em}button:hover{filter:brightness(.93)}button:focus-visible{outline:2px solid #aa4b31;outline-offset:3px}button:disabled{opacity:.6;cursor:progress}button.red{background:#a53a24}button.plain{color:#2b574c;border-color:#c8b99a;background:transparent}button.mild{color:#904025;background:transparent;border-color:transparent;padding-inline:8px}
+.wrap{width:min(920px,92%);margin:auto;padding:5.5vh 0 4vh}header,footer,.brand,.caption,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #bea782;padding-bottom:18px}.brand{justify-content:flex-start;gap:10px;font:700 29px/1.5 KaiTi,"STKaiti",serif;letter-spacing:.09em}.brand img{width:37px}.cap{font:17px/1.6 SimSun,serif;letter-spacing:.16em;color:#81583c}
+.sheet{box-shadow:0 12px 40px #452c0e0b;background:#fffcf4;margin-top:30px;border:1px solid #d6c6a9;padding:7px}.inner{border:1px solid #ebdec4;display:grid;grid-template-columns:1fr 370px;align-items:center;padding:clamp(22px,3.8vw,48px);gap:30px}
+.over{font:15px/1.8 SimSun,serif;color:#983b25;letter-spacing:.13em}.over:before{content:"";display:inline-block;width:25px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
+h1,h2,.step b{font-family:"STSong","Songti SC","SimSun",serif}h1{font-size:clamp(30px,4vw,36px);letter-spacing:.08em;margin:10px 0 20px}p{margin:0}p+p{margin-top:12px}.step{display:flex;gap:12px;align-items:baseline;color:#403e30;margin-block:16px}.step b{line-height:23px;border:1px solid #bb7157;text-align:center;min-width:25px;color:#96391e;border-radius:3px}.stamp{font-size:clamp(28px,5vw,41px);letter-spacing:.14em;font-weight:600;color:#8f301f;font-family:Georgia,serif;font-variant-numeric:tabular-nums;padding:14px 0;border-block:1px solid #cfb98e;margin:10px 0 20px}.stamp+p{margin-block:0 15px}
+.no{color:#943727}.box{min-height:342px;display:grid;align-content:center;justify-items:center;text-align:center;border:1px solid #dac9a6;background:#f8f2e4;padding:22px 18px}.box img.code{width:min(100%,264px);height:auto;display:block;margin-bottom:12px;image-rendering:pixelated}.box img.mark{display:block;width:70px;margin:0 auto 15px}.box h2{font-size:24px;letter-spacing:.08em;margin:4px 0 12px}.fine,footer,.caption{font-size:13px;color:#696051}.fine{margin-top:6px;max-width:31em}.row{justify-content:center;gap:10px;margin-top:17px}.caption{padding:18px 0}.dot{display:inline-block;border-radius:100%;margin-right:8px;background:#978755;width:8px;height:8px}.on{background:#337661}.caption b{font-weight:500;letter-spacing:.03em}footer{border-top:1px solid #cdbb9a;margin-top:8px;padding:12px 0}#msg{color:#933d23;min-height:26px;margin-top:10px}
+@media(max-width:850px){.inner{grid-template-columns:1fr 300px;gap:22px} .wrap{padding-top:24px}.sheet{margin-top:18px}}
+@media(max-width:680px){.inner{grid-template-columns:1fr;padding:20px;gap:12px}.box{min-height:230px;padding:20px}.box img.code{max-width:245px}h1{margin-top:4px;margin-bottom:8px}.step{margin-block:8px}.brand{font-size:25px}.cap{font-size:14px}.caption{gap:4px}}
+[hidden]{display:none!important}
+.headEnd{display:flex;align-items:center;gap:12px}
+/* 暗色：夜读墨纸，二维码保留白底便于扫码 */
+html[data-theme="dark"] body{background:#14120f;color:#e3ece6}
+html[data-theme="dark"] button:focus-visible{outline-color:#e8907a}
+html[data-theme="dark"] button.plain{color:#9fd0c0;border-color:#5a4f40}
+html[data-theme="dark"] button.mild,html[data-theme="dark"] .over,html[data-theme="dark"] .step b{color:#e8907a}
+html[data-theme="dark"] header{border-bottom-color:#4a4136}
+html[data-theme="dark"] .cap{color:#c9a585}
+html[data-theme="dark"] .sheet{background:#1f1c18;border-color:#463e33;box-shadow:none}
+html[data-theme="dark"] .inner{border-color:#2f2a23}
+html[data-theme="dark"] .step{color:#d6d2c4}
+html[data-theme="dark"] .step b{border-color:#9a5a45}
+html[data-theme="dark"] .stamp{color:#ec9784;border-block-color:#4a4136}
+html[data-theme="dark"] .no,html[data-theme="dark"] #msg{color:#ec8f7c}
+html[data-theme="dark"] .box{border-color:#463e33;background:#24201b}
+html[data-theme="dark"] .box img.code{background:#fff;padding:8px}
+html[data-theme="dark"] .fine,html[data-theme="dark"] footer,html[data-theme="dark"] .caption{color:#b5ab98}
+html[data-theme="dark"] .on{background:#4fa585}
+html[data-theme="dark"] footer{border-top-color:#3a3329}
+</style>
+<script src="/theme.mjs"></script>
+<script type="module" src="/panel.mjs"></script>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><img src="/mark.svg" alt="">江岸拾光</div><span class="headEnd"><span class="cap">本机 · 画室管理</span><span data-theme-slot></span></span></header>
+<main class="sheet"><div class="inner">
+<section><div class="over">汉口 · 四时画笺</div><h1 id="title">正在打开画室</h1><div id="steps"></div><p id="msg" role="alert"></p></section>
+<section class="box" id="card" aria-live="polite">正在核对本机</section>
+</div></main>
+<div class="caption"><span><i class="dot" id="dot"></i><b id="link">正在连接</b></span><span id="model"></span></div>
+<footer><span id="hint">公开画室 · 电脑管理仅在本机开放</span><button type="button" class="mild" data-act="stop" hidden>停止画室</button></footer>
+</div>
+</body></html>

@@ -1,0 +1,83 @@
+/* 明暗变量：亮色为原值，暗色在 html[data-theme="dark"] 下换用（由 tokenize.cjs 生成，可手调暗色值） */
+:root{--bg-e6ecd9:#e6ecd9;--bg-f5e5c7:#f5e5c7;--bg-f8e5ce:#f8e5ce;--bg-ffe8ce:#ffe8ce;--bg-fff0d6:#fff0d6;--bg-fffaee:#fffaee;--ln-d1bd95:#d1bd95;--ln-d5bd85:#d5bd85;--tx-164a44:#164a44;--tx-343e32:#343e32;--tx-585d51:#585d51;--tx-605f52:#605f52;--tx-725023:#725023;--tx-813120:#813120;--tx-843423:#843423;--tx-8f392d:#8f392d;--tx-ffffff:white}
+:root[data-theme="dark"]{--bg-e6ecd9:#191c14;--bg-f5e5c7:#20190c;--bg-f8e5ce:#21190f;--bg-ffe8ce:#22190d;--bg-fff0d6:#211a0f;--bg-fffaee:#1e1c17;--ln-d1bd95:#534529;--ln-d5bd85:#55451b;--tx-164a44:#add9d2;--tx-343e32:#cbd5c9;--tx-585d51:#bec3b7;--tx-605f52:#c0bfb3;--tx-725023:#ddbc95;--tx-813120:#ffb09e;--tx-843423:#feaf9c;--tx-8f392d:#fca99a;--tx-ffffff:#ffffff}
+#guestTop,#guest{width:min(720px,100% - 32px);margin:0 auto}
+#guestTop{padding:21px 2px;display:flex;align-items:center;justify-content:space-between}
+#guestTop .brand strong{font-size:29px}
+#guestTop .brand img{width:30px;height:30px}
+#guestTop>span+span,#guestFoot{color:var(--quiet);font-size:13px}
+#guestFoot{padding:22px;text-align:center;font-size:12px}
+#netInfo{padding:11px 14px;background:var(--bg-ffe8ce);color:var(--red);margin-bottom:13px}
+.invite{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow);--paperTone:var(--bg-f8e5ce);--tint:var(--tx-843423)}
+.guest-1{--paperTone:var(--bg-e6ecd9);--tint:var(--tx-164a44)}
+.guest-2{--paperTone:var(--bg-f5e5c7);--tint:var(--tx-725023)}
+.gHero{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;background:var(--paperTone);color:var(--tint);padding:37px 38px;border-bottom:1px solid var(--line)}
+.gHero small{letter-spacing:.14em;font-size:13px;font-weight:550}
+.gHero h1{font:400 41px/1.26 var(--pen);margin:11px 0;color:var(--tint)}
+.gHero p{font-size:15px;line-height:1.75;color:var(--tx-343e32)}
+.gImage{width:34%;flex:none;position:relative}
+.gImage img{aspect-ratio:1;width:100%;object-fit:cover;mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,#000 87%,transparent)}
+.gImage .artmark{float:right;bottom:-13px;right:5px;font-size:11px}
+.gBody{padding:24px 39px 14px}
+.gStatus{font-size:15px;color:var(--tint)}
+.gStatus b{font:600 19px/1.7 var(--song)}
+.gList{margin-top:13px;padding:8px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gList>div{display:grid;grid-template-columns:20px 36px minmax(0,1fr);gap:10px;margin-top:12px}
+.gList svg{margin-top:4px;color:var(--accent)}
+.gList dt,.gFooter small{color:var(--quiet)}
+.gList dd{font-weight:550}
+.gFooter{padding-top:12px}
+#signup{padding-top:20px}
+#signup p{text-align:center}
+#signup .consent{color:var(--tx-605f52)}
+.gList+.note{margin-top:16px}
+.ticket{background:var(--bg-fffaee);border:1px solid var(--ln-d5bd85);border-radius:6px;padding:19px 24px;text-align:center}
+.ticket b{font-size:17px}
+.ticketCentre{border-block:1px dashed var(--ln-d1bd95);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:13px 0;margin:13px 0;color:var(--tint)}
+.ticketCentre strong{font:600 34px/1.35 Georgia,serif;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.ticket .small{color:var(--quiet)}
+.alarm{padding:19px 0 16px}
+.alarm b{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.alarm p{color:var(--tx-585d51);line-height:1.75}
+.alarm .row{gap:16px}
+.drop{font-size:13px;color:var(--tx-8f392d)}
+.joined .gHero{padding-block:18px}
+.joined .gImage{width:20%;max-width:92px}
+.joined .gHero p{display:none}
+.joined h1{font-size:31px;margin:6px 0}
+.joined .gStatus{padding-top:13px;border-top:1px solid var(--line)}
+.reminder{display:flex;align-items:center;gap:13px;padding:18px;background:var(--accent);color:var(--tx-ffffff);margin-bottom:13px;border-radius:6px;flex-wrap:wrap}
+.reminder>div{flex:1}
+.reminder p{font-size:14px;line-height:1.55}
+.reminder .btn{color:var(--tx-813120);background:var(--bg-fff0d6)}
+@media(max-width:600px){
+ #guestTop,#guest{width:calc(100% - 24px)}
+ #guestTop{padding:16px 3px}
+ #guestTop .brand strong{font-size:26px}
+ #guestTop .brand img{width:29px;height:29px}
+ .gHero{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:5px 10px;padding:21px 19px 15px}
+ .gHero>div:first-child{display:contents}
+ .gImage{width:100%;grid-area:1/2/3/3}
+ .gImage .artmark{font-size:10px}
+ .gHero small{align-self:end;font-size:12px}
+ .gHero h1{font-size:32px;align-self:start;margin:5px 0;letter-spacing:.01em}
+ .gHero p{grid-column:span 2;font-size:14px}
+ .gBody{padding:16px 18px 9px}
+ .gStatus b{font-size:18px}
+ .gStatus span{font-size:14px}
+ .gList{margin-top:9px;padding-top:3px;padding-bottom:13px}
+ .gList>div{grid-template-columns:18px 33px minmax(0,1fr);gap:7px;margin-top:9px}
+ .gList dd{font-size:14px}
+ #signup{padding-top:13px}#signup .field{margin-bottom:14px}
+ #signup .consent{font-size:13px}
+ #signup .btn{min-height:47px;font-size:16px}
+ .joined .gHero{grid-template-columns:minmax(0,1fr) 18%;gap:6px;padding:14px 18px}
+ .joined .gImage{width:100%}.joined .gImage .artmark{display:none}
+ .joined h1{font-size:27px}
+ .ticket{padding:14px 16px}
+ .ticketCentre strong{font-size:29px}.ticket b{font-size:16px}
+ .reminder{gap:9px}.reminder .btn{padding-inline:9px}
+ .reminder>.icon{display:none}.reminder p{font-size:13px}
+}
+/* 暗色补丁：底色在暗色下变浅的按钮，文字改深色；印章保持朱红。 */
+html[data-theme="dark"] .reminder{color:var(--surface,var(--paper))}

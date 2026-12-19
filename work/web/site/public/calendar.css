@@ -1,0 +1,23 @@
+/* 明暗变量：亮色为原值，暗色在 html[data-theme="dark"] 下换用（由 tokenize.cjs 生成，可手调暗色值） */
+:root{--bg-f6efde:#f6efde;--bg-f8eadd:#f8eadd;--ln-e1d4b8:#e1d4b8;--tx-144738:#144738;--tx-203f35:#203f35;--tx-605747:#605747;--tx-755b3e:#755b3e;--tx-863f2f:#863f2f}
+:root[data-theme="dark"]{--bg-f6efde:#1e1b14;--bg-f8eadd:#1f1a14;--ln-e1d4b8:#463d2a;--tx-144738:#b0dccb;--tx-203f35:#bddbd0;--tx-605747:#c9c1b1;--tx-755b3e:#d2b99e;--tx-863f2f:#f5af9e}
+.eventCalendar{padding:10px 0 15px;border-top:1px solid var(--line);color:var(--ink,var(--tx-203f35))}
+.calHead,.calBottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.calHead b{font:600 17px/1.5 var(--song,serif);letter-spacing:.07em}
+.calHead .text-btn,.calBottom .text-btn{min-height:42px;font-size:14px}
+.calGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.calGrid>.btn{display:flex;align-items:center;justify-content:center;min-height:46px;gap:6px;padding:8px 4px;line-height:1.55;font-size:15px;letter-spacing:0}
+.eventCalendar small,.calNote,.calBottom small{display:block;color:var(--tx-605747);font-size:13px;line-height:1.7}
+.eventCalendar small,.calNote{margin:9px 0 0}
+.calSummary{background:var(--bg-f6efde);border-block:1px solid var(--ln-e1d4b8);padding:14px 15px;margin-bottom:18px}
+.calSummary h3{margin:0 0 10px;font:600 21px/1.55 var(--song,serif);color:var(--tx-144738);overflow-wrap:anywhere}
+.calSummary dl{margin:0}
+.calSummary dl>div{display:grid;grid-template-columns:4.15em minmax(0,1fr);gap:10px;font-size:14px;line-height:1.7;margin-top:6px}
+.calSummary dt{color:var(--tx-755b3e)}
+.calSummary dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.calSummary .timeItem{display:inline-block;max-width:100%;text-wrap:balance}
+.calBottom{border-top:1px solid var(--line);padding-top:8px;margin-top:16px}
+.nativeTip{padding:9px 13px;background:var(--bg-f8eadd);color:var(--tx-863f2f);font-size:14px;line-height:1.6;margin:0 0 15px}
+.meetDetails .calHost{font-size:14px;min-height:40px}
+@media(max-width:360px){.calGrid>.btn{font-size:14px}.calGrid{gap:7px}.calGrid>.btn svg{width:15px}.calSummary{padding-inline:10px}.calBottom{gap:6px}.calBottom small{font-size:12px}}
+@media(max-height:500px){.calendarSheet .calSummary{margin-bottom:10px}}

@@ -1,0 +1,220 @@
+/* 汉口印务 · 纸票和印版。切口只裁印面，保留矩形触区与焦点。 */
+/* 明暗变量：亮色为原值，暗色在 html[data-theme="dark"] 下换用（由 tokenize.cjs 生成，可手调暗色值） */
+:root{--bg-312922:#312922;--bg-44372e:#44372e;--bg-493f35:#493f35;--bg-862022:#862022;--bg-eeeae6:#eeeae6;--bg-f0eeea:#f0eeea;--bg-f6e5ce:#f6e5ce;--bg-f6e8d8:#f6e8d8;--bg-f7ecdb:#f7ecdb;--bg-ffddbf:#ffddbf;--bg-ffe5d9:#ffe5d9;--bg-ffe7c0:#ffe7c0;--bg-ffebbaaa:#ffebbaaa;--bg-fff3e1:#fff3e1;--bg-fff8f4:#fff8f4;--bg-fffaef:#fffaef;--bg-fffaf0:#fffaf0;--bg-fffaf2:#fffaf2;--bg-fffbf3:#fffbf3;--bg-fffdf9:#fffdf9;--ln-18596a:#18596a;--ln-34261b:#34261b;--ln-711515:#711515;--ln-732518:#732518;--ln-7e563778:#7e563778;--ln-83604a:#83604a;--ln-93887f:#93887f;--ln-956e52:#956e52;--ln-95796b:#95796b;--ln-a04a37:#a04a37;--ln-a34a34:#a34a34;--ln-a69d93:#a69d93;--ln-aa4135:#aa4135;--ln-ac876e:#ac876e;--ln-af553d:#af553d;--ln-b69e85:#b69e85;--ln-c8b49b:#c8b49b;--ln-dac5a8:#dac5a8;--ln-dcbf8977:#dcbf8977;--ln-ded6ca:#ded6ca;--ln-e6d9c7:#e6d9c7;--ln-f7d5a78c:#f7d5a78c;--sh-a83422:#a83422;--tx-3f352b:#3f352b;--tx-524e49:#524e49;--tx-5d4c42:#5d4c42;--tx-635b55:#635b55;--tx-65574b:#65574b;--tx-675346:#675346;--tx-69422d:#69422d;--tx-761515:#761515;--tx-7a261b:#7a261b;--tx-812516:#812516;--tx-8e2c1a:#8e2c1a;--tx-902b20:#902b20;--tx-903622:#903622;--tx-922021:#922021;--tx-922f1e:#922f1e;--tx-fff9eb:#fff9eb;--tx-fffaf0:#fffaf0;--tx-ffffff:#fff}
+:root[data-theme="dark"]{--bg-312922:#312922;--bg-44372e:#44372e;--bg-493f35:#493f35;--bg-862022:#862022;--bg-eeeae6:#1c1a19;--bg-f0eeea:#1c1b19;--bg-f6e5ce:#20190f;--bg-f6e8d8:#1f1a13;--bg-f7ecdb:#1f1a13;--bg-ffddbf:#251609;--bg-ffe5d9:#231813;--bg-ffe7c0:#231907;--bg-ffebbaaa:#221a03aa;--bg-fff3e1:#201b13;--bg-fff8f4:#1f1c1a;--bg-fffaef:#1e1c18;--bg-fffaf0:#1e1c18;--bg-fffaf2:#1e1c19;--bg-fffbf3:#1e1c19;--bg-fffdf9:#1d1d1b;--ln-18596a:#18596a;--ln-34261b:#a08f81;--ln-711515:#711515;--ln-732518:#732518;--ln-7e563778:#7e563778;--ln-83604a:#98745e;--ln-93887f:#655d56;--ln-956e52:#7f604a;--ln-95796b:#745e53;--ln-a04a37:#a04a37;--ln-a34a34:#a34a34;--ln-a69d93:#5a544d;--ln-aa4135:#aa4135;--ln-ac876e:#715543;--ln-af553d:#9a5340;--ln-b69e85:#61503e;--ln-c8b49b:#554836;--ln-dac5a8:#4f412d;--ln-dcbf8977:#56421a77;--ln-ded6ca:#423c35;--ln-e6d9c7:#433a2f;--ln-f7d5a78c:#4d37168c;--sh-a83422:#a83422;--tx-3f352b:#ddd2c7;--tx-524e49:#cac6c1;--tx-5d4c42:#d3c2b8;--tx-635b55:#c6beb8;--tx-65574b:#ccbeb2;--tx-675346:#d1beb1;--tx-69422d:#e6beaa;--tx-761515:#ffb2a8;--tx-7a261b:#ffb2a3;--tx-812516:#ffaf9d;--tx-8e2c1a:#ffa995;--tx-902b20:#ffa797;--tx-903622:#ffa994;--tx-922021:#ffa49a;--tx-922f1e:#ffa793;--tx-fff9eb:#fff9eb;--tx-fffaf0:#fffaf0;--tx-ffffff:#ffffff}
+html:root {
+ --cinnabar:#a43121;
+ --post-ink:#372c23;
+ --stock:#fff5df;
+ --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='135' height='67'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.67' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+ --frank:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 21'%3E%3Cpath d='M0 4 Q5 1 11 4T22 4T33 4T44 4M0 9 Q5 6 11 9T22 9T33 9T44 9M0 14 Q5 11 11 14T22 14T33 14T44 14M0 19 Q5 16 11 19T22 19T33 19T44 19' fill='none' stroke='%23ffe2b3' stroke-width='1.3'/%3E%3C/svg%3E");
+ --chamfer:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);
+ --stubs:radial-gradient(circle at 0 50%,transparent 4px,#000 4.7px) 0 0 / 51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 4px,#000 4.7px) 100% 0 / 51% 100% no-repeat;
+}
+/* 暗色：朱印版保持原色，纸票换成深色纸，票面文字提亮。 */
+html:root[data-theme="dark"]{--cinnabar:#a8341f;--post-ink:#eadfcd;--stock:#2a241d}
+html .press .toolsPad .primaryActions{grid-template-columns:1.13fr 1fr;gap:10px}
+html body :is(.press .primaryActions button,.bannerActions .btn.red,.tourHeading .btn.red,[id=signup] .btn,[id=confirmMeet],.pressProof [data-action=printnow],.selfcheck [data-action=choose].btn,.meetings [data-action=new].btn,.meetings [data-action=share].btn,.inkDesk .inkMain){
+ --plate:var(--cinnabar);--rule:var(--ln-f7d5a78c);
+ position:relative;isolation:isolate;border:0;background:transparent;color:var(--tx-fff9eb);
+ font-family:var(--font-serif);font-weight:700;letter-spacing:.065em;gap:9px;min-height:46px;height:auto;
+ white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:9px 14px;box-shadow:none;
+}
+html body :is(.press .primaryActions button,.bannerActions .btn.red,.tourHeading .btn.red,[id=signup] .btn,[id=confirmMeet],.pressProof [data-action=printnow],.selfcheck [data-action=choose].btn,.meetings [data-action=new].btn,.meetings [data-action=share].btn,.inkDesk .inkMain)::before{
+ content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:var(--plate) var(--fibre);
+ border:1px solid var(--ln-732518);outline:1px solid var(--rule);outline-offset:-4px;clip-path:var(--chamfer);
+}
+html body .press .primaryActions .savePiece{font-size:16px;padding:7px clamp(22px,15%,36px) 7px 10px}
+html body .press .primaryActions .savePiece .icon{width:29px;height:29px;transform:rotate(-8deg)}
+html body :is(.press .primaryActions .savePiece,[id=signup] .btn,[id=confirmMeet])::after{
+ content:"";pointer-events:none;position:absolute;right:0;top:calc(50% - 11px);width:15%;height:22px;z-index:-1;
+ background:var(--frank) left center/42px 21px repeat-x;opacity:.63
+}
+html body .press .primaryActions .getPiece{
+ --plate:var(--stock);--rule:var(--ln-7e563778);color:var(--post-ink);font-size:15px;gap:13px;
+}
+html body .press .primaryActions .getPiece::before{
+ border-color:var(--ln-83604a);clip-path:none;mask:var(--stubs)
+}
+html body .press .primaryActions .getPiece .icon{
+ color:var(--cinnabar);height:30px;width:34px;padding-right:10px;border-right:1px dashed var(--ln-956e52)
+}
+html body .press .kindShelf,html body .press .toolStrip .toolBtn{
+ border-color:var(--ln-ded6ca);background:var(--bg-fffdf9);color:var(--post-ink)
+}
+html body .press .kindShelf button{flex-direction:row;color:var(--tx-65574b);font-weight:500;gap:7px;min-height:40px}
+html body .press .kindShelf button[aria-pressed=true],html body .press .toolStrip #moreDesign[open] .toolBtn{
+ background:var(--bg-f6e8d8) var(--fibre);color:var(--tx-902b20);font-weight:650
+}
+html body .press .kindShelf button[aria-pressed=true]::after{height:3px;background:var(--cinnabar)}
+html body .press .toolStrip .toolBtn .icon{width:18px;height:18px;color:var(--tx-903622)}
+html body .press .pattern[aria-pressed=true] span{border-color:var(--cinnabar)}
+html body .press .pattern[aria-pressed=true] b{color:var(--tx-922f1e);font-weight:650}
+html body .press .studioDraw .drawEntry{border:1px solid var(--ln-a34a34);color:var(--tx-8e2c1a);background:var(--bg-fff3e1) var(--fibre);font-weight:650}
+@media(max-width:350px){
+ html body .press .primaryActions .getPiece{padding-inline:7px;gap:7px;font-size:14px}
+ html body .press .primaryActions .getPiece .icon{width:29px;padding-right:6px}
+ html body .press .primaryActions .savePiece{padding-inline:8px 18px;font-size:14px;gap:6px}
+ html body .press .primaryActions .savePiece::after{width:9%}
+}
+
+/* 票面留着江岸拱窗。孔线在副券，不穿过按钮文字。 */
+html body #signup .btn,html body #confirmMeet{
+ min-height:54px;font-size:17px;letter-spacing:.13em;padding-inline:clamp(52px,15%,84px)
+}
+html body #signup .btn::before,html body #confirmMeet::before{
+ mask:var(--stubs);clip-path:none;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32' fill='none' stroke='%23ffe0ad' stroke-width='1.5'%3E%3Cpath d='M1 29h32M3 26h28M5 26V15a12 12 0 0 1 24 0v11M8 26V15a9 9 0 0 1 18 0v11M8 15h18M17 7v19M10 9l7 6 7-6M11 18v6m12-6v6M1 14h4m24 0h4M3 21h2m24 0h2M5 6l3 2m18 0 4-2M14 2h6'/%3E%3C/svg%3E") 17px center / 28px auto no-repeat,
+  repeating-linear-gradient(var(--bg-ffebbaaa) 0 3px,transparent 3px 6px) 57px center / 1px 85% no-repeat,
+  var(--plate) var(--fibre);
+}
+html body .home .bannerActions .btn.red{background:transparent}
+html body .tourHeading .btn.red{padding-inline:15px;min-width:118px}
+html body .tourHeading [data-action=stop]{color:var(--cinnabar);gap:5px;min-height:44px}
+html body .tourHeading [data-action=stop] .icon{fill:currentColor;width:14px}
+html body .tour .tourHeading:has([data-action=stop]:not([hidden])) [data-action=play]{--plate:var(--bg-312922)}
+html body .tour .tourTail :is([data-action=invite],[data-action=make]),
+html body .meetings .draftSide [data-action=draftPlan],
+html body .selfcheck [data-action=samples].btn,
+html body .btn.ghost:not(.danger){
+ color:var(--post-ink);border:1px solid var(--ln-c8b49b);background:var(--bg-fffbf3);white-space:normal;overflow-wrap:anywhere;
+}
+html body .tour .tourTail :is([data-action=invite],[data-action=make]),
+html body .meetings .draftSide [data-action=draftPlan]{padding:6px 10px;justify-content:center;min-height:40px}
+html body .meetings .draftSide [data-action=draftPlan]{border-style:dashed;font-size:13px;font-weight:600;gap:5px}
+html body :is(.tourTail,.draftSide,.selfcheck) :is(.btn.ghost,[data-action=invite],[data-action=draftPlan]) .icon{color:var(--cinnabar)}
+html body .tour .listener .questionChip,html body .tour .mobilePlaces{
+ background:var(--bg-fffaf0);border-color:var(--ln-e6d9c7);min-height:36px;color:var(--post-ink)
+}
+html body .press .extras .row:has([data-action=pdf]){gap:8px;flex-wrap:wrap}
+html body .press .extras .row :is([data-action=pdf],[data-action=zip]){
+ flex:auto;justify-content:center;min-height:44px;font:600 14px/1.4 var(--font-ui);gap:7px;
+ color:var(--post-ink);border:1px solid var(--ln-c8b49b);background:var(--bg-fffbf3);
+}
+html body .press .extras .row [data-action=pdf]{
+ background:var(--post-ink) var(--fibre);color:var(--stock);border-color:var(--ln-34261b);
+ outline:1px solid var(--ln-dcbf8977);outline-offset:-4px
+}
+html body .press .extras [data-action=pdf] .icon{width:22px;height:22px}
+html body dialog .download-list button[data-format=pdf]{
+ padding:12px;margin-bottom:8px;color:var(--post-ink);background:var(--stock) var(--fibre);
+ border:1px solid var(--ln-b69e85);gap:12px
+}
+html body .download-list button[data-format=pdf] .icon:first-child{width:30px;height:30px;color:var(--cinnabar)}
+html body .download-list button[data-format=pdf] .icon:last-child{border-left:1px dashed var(--ln-95796b);padding-left:9px;width:29px;height:32px}
+html body .download-list button[data-format=pdf] small{color:var(--tx-5d4c42)}
+html body .download-list button{white-space:normal;overflow-wrap:anywhere}
+html body :is(.chips,.meetings .meetTabs,.seasons) button[aria-pressed=true],
+html body .selfcheck .checkThumb[aria-pressed=true]{
+ background:var(--bg-f7ecdb) var(--fibre);border-color:var(--ln-af553d);color:var(--tx-812516);font-weight:600;box-shadow:inset 0 -2px var(--sh-a83422)
+}
+html body .press #moreDesign .chips button{min-height:39px}
+html body .press .finishType{min-height:44px;background:var(--post-ink);color:var(--stock)}
+html body .press .sectionHead button{min-height:34px;margin-block:-7px}
+html body .press .studioDraw .drawEntry{min-height:36px}
+html body .press .themeEntry .ib{min-width:30px;min-height:36px}
+html body .press .studioDraw .text-btn{min-width:32px;min-height:36px;justify-content:center;color:var(--tx-675346)}
+html body .press .toolStrip{--row:42px}
+html body .press .toolStrip .toolBtn{padding:0 2px}
+html body .press .primaryActions button{min-width:0}
+html body .press .primaryActions .getPiece{padding-inline:8px}
+html body .press .primaryActions .savePiece::after{max-width:clamp(0px,50% - 59px,32px)}
+html body .press .primaryActions .savePiece:has(.spin)::after{content:none}
+html body .pressProof .row:has(>[data-action=printnow]){flex-wrap:wrap;gap:8px}
+html body .pressProof [data-action=printnow]{font-size:14px;min-height:44px;gap:6px;padding-inline:10px}
+html body .meetings .meetTabs button{min-height:44px}
+html body .selfcheck .findingStrip button{color:var(--tx-69422d);background:var(--bg-fffaf2);border-top:1px solid var(--ln-dac5a8)}
+html body .selfcheck .findingStrip button+button{border-color:var(--ln-dac5a8)}
+html body .selfcheck .findingStrip button .icon{color:var(--cinnabar)}
+html body .selfcheck #switchPhoto .ib{width:40px;height:40px;border:1px solid var(--ln-c8b49b);background:var(--bg-fffaf2)}
+html body .selfcheck #switchPhoto .ib:disabled{background:var(--bg-eeeae6);border:1px dashed var(--ln-93887f);color:var(--tx-635b55)}
+html body .selfcheck .checkList .checkThumb:focus-visible{outline-offset:-3px}
+html body :is(button,.btn,summary){scroll-margin-block:12px 72px}
+@media(max-width:385px){
+ html body .press .primaryActions .getPiece{font-size:14px;gap:7px}
+ html body .press .primaryActions .savePiece{font-size:15px;gap:6px}
+ html body .tourHeading .btn.red{padding-inline:10px;min-width:100px;gap:6px}
+ html body .meetings .draftSide [data-action=draftPlan]{font-size:12px;padding:4px 6px;min-height:36px}
+ html body .meetings .draftSide .row{flex-wrap:wrap}
+}
+@media(max-width:350px){
+ html body .press .primaryActions .savePiece{font-size:14px}
+ html body .press .themeEntry .ib{min-width:28px}
+ html body .press .studioDraw .text-btn{min-width:28px}
+ html body .press .studioTop{gap:5px}
+ html body .press .kindShelf button{gap:4px}
+ html body .tour .tourTail :is([data-action=make],[data-action=invite]){padding-inline:5px}
+ html body .selfcheck .dropzone .btn{font-size:14px;padding-inline:10px}
+}
+@media(max-width:800px) and (max-height:700px){
+ html body .press .studioTop{padding-block:6px}
+ html body .press .toolStrip{--row:40px}
+}
+@media(max-width:800px) and (min-height:701px){
+ html body .press .studioTop{padding-block:9px}
+}
+
+/* 朱印与危险操作有不同的边框和字形。普通工具保留留白。 */
+html body .press .primaryActions .savePiece:has(.filed){--plate:var(--bg-44372e)}
+html body .press .primaryActions .savePiece .filed{transform:rotate(5deg)}
+html body button:is(.danger,[data-action=erase],[data-action=removeArt],[data-action=removeWork],[data-action=delRow],[data-action=purge],[data-action=clear],[data-action=cancel].drop,[data-action=end],[data-action=endNote],[data-action=leave]){
+ color:var(--tx-922021);background:var(--bg-fff8f4);border:1px dashed var(--ln-aa4135);min-height:38px;justify-content:center;padding-inline:7px;
+}
+html body dialog .btn.red[data-action=agreeBox]{
+ background:var(--bg-862022);color:var(--tx-ffffff);border:2px solid var(--ln-711515);font-weight:650;
+ padding-left:22px;position:relative
+}
+html body dialog .btn.red[data-action=agreeBox]::before{
+ content:"";position:absolute;inset:2px auto 2px 2px;width:9px;
+ background:repeating-linear-gradient(-50deg,transparent 0 4px,var(--bg-ffddbf) 4px 6px)
+}
+html body :is(.btn,.ib,.text-btn,.toolBtn,.drawEntry,.kindButton,.savePiece,.getPiece,.pattern,.questionChip,[aria-pressed],.download-list button,[data-action=jumpFinding]){
+ transition:transform 130ms ease,background-color 140ms,color 140ms,border-color 140ms,filter 140ms
+}
+html body .press .primaryActions .icon{transition:transform 160ms ease}
+@media(hover:hover){
+ html body :is(.primaryActions button,.bannerActions .btn,.tourHeading .btn,#signup .btn,#confirmMeet,.btn.red,.pressProof [data-action=printnow],[data-action=share],.press .extras [data-action=pdf]):enabled:hover:not(:active){
+  filter:brightness(.91) saturate(1.13)
+ }
+ html body .press .primaryActions .savePiece:enabled:hover:not(:active) .icon:not(.filed){transform:translateY(-2px) rotate(0)}
+ html body .press .primaryActions .getPiece:enabled:hover{--plate:var(--bg-ffe7c0)}
+ html body .press .primaryActions .getPiece:enabled:hover .icon{transform:translateY(2px)}
+ html body :is(.btn.ghost,.chips button,.tourTail .text-btn,.draftSide .text-btn,.download-list button,.questionChip,.press .toolBtn,.press .kindButton,.findingStrip button,.press .extras [data-action=zip],.press .drawEntry,[data-action=stop]):enabled:hover{
+  background-color:var(--bg-f6e5ce);color:var(--tx-7a261b);border-color:var(--ln-a04a37)
+ }
+ html body button:is(.danger,[data-action=clear],[data-action=cancel].drop,[data-action=purge],[data-action=delRow],[data-action=removeWork],[data-action=removeArt],[data-action=end]):enabled:hover{
+  background:var(--bg-ffe5d9);color:var(--tx-761515);border-style:solid
+ }
+}
+html body :is(.btn,.text-btn,.ib,.altTrip,.drawEntry,.toolBtn,.kindButton,.pattern,.savePiece,.getPiece,.questionChip,.mobilePlaces,[aria-pressed],.download-list button,[data-action=jumpFinding]):not(:disabled,[aria-disabled=true]):active{
+ filter:brightness(.84);transition-duration:45ms
+}
+@media(prefers-reduced-motion:no-preference){
+ html body :is(.btn,.text-btn,.ib,.drawEntry,.toolBtn,.kindButton,.pattern,.savePiece,.getPiece,.questionChip,.mobilePlaces,[aria-pressed],.download-list button,[data-action=jumpFinding]):not(:disabled,[aria-disabled=true]):active{transform:translateY(1px) scale(.978)}
+ html body .press .primaryActions .savePiece:enabled:active .icon{transform:translateY(2px) scale(.9);transition-duration:40ms}
+ html body .press .primaryActions .savePiece .filed{animation:impression 230ms ease-out}
+ @keyframes impression{from{opacity:.3;transform:scale(1.23) rotate(-8deg)}50%{transform:scale(.88) rotate(5deg)}}
+}
+html body :is(button,.btn):is(:disabled,[aria-disabled=true]){
+ color:var(--tx-524e49);background:var(--bg-f0eeea);opacity:1;border:1px dashed var(--ln-a69d93);
+ filter:grayscale(1);cursor:not-allowed;box-shadow:none
+}
+html body :is(button,.btn):is(:disabled,[aria-disabled=true])::before,
+html body :is(button,.btn):is(:disabled,[aria-disabled=true])::after{content:none}
+html body button:disabled:not([aria-busy=true]) .icon{opacity:.64}
+html body button[aria-busy=true]:disabled{color:var(--tx-3f352b);background:var(--bg-fffaef);border-color:var(--ln-ac876e)}
+html body .press .primaryActions .savePiece[aria-busy=true]{--plate:var(--bg-493f35);color:var(--tx-fffaf0);background:transparent}
+html body :is(button,.btn,a,summary):focus-visible{
+ outline:3px solid var(--ln-18596a);outline-offset:2px
+}
+html body .press :is(.kindButton,.toolBtn):focus-visible{outline-offset:-3px}
+html body .press .extras .row [data-action=pdf]:focus-visible{outline:3px solid var(--ln-18596a);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+ html body :is(button,summary,.btn,a) *,html body button{animation:none!important;transition:none!important}
+}
+@media(forced-colors:active){
+ html body :is(button,.btn,summary){border:1px solid ButtonText}
+ html body :is(button,.btn,summary)[aria-pressed=true]{border:3px double Highlight}
+ html body :is(button,.btn,summary,a):focus-visible{outline:3px solid Highlight}
+}

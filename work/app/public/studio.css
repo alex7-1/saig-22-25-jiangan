@@ -1,0 +1,74 @@
+/* 明暗变量：亮色为原值，暗色在 html[data-theme="dark"] 下换用（由 tokenize.cjs 生成，可手调暗色值） */
+:root{--bg-e2e8de:#e2e8de;--bg-f1e4c7:#f1e4c7;--bg-f4e3ce:#f4e3ce;--bg-f6dfbd:#f6dfbd;--bg-f6dfbd00:#f6dfbd00;--bg-f6dfbd66:#f6dfbd66;--bg-f6dfbde3:#f6dfbde3;--bg-f7e5c7dd:#f7e5c7dd;--bg-f7e8d0:#f7e8d0;--bg-fcedd369:rgba(252,237,211,.41);--bg-fcedd39e:rgba(252,237,211,.62);--bg-fffbebd9:#fffbebd9;--ln-cdd4c6:#cdd4c6;--ln-cfc2a7:#cfc2a7;--ln-deceb5:#deceb5;--ln-dfcfac:#dfcfac;--ln-fff4d8:#fff4d8;--sh-6c4d2314:#6c4d2314;--sh-72211125:#72211125;--sh-b28c5f55:#b28c5f55;--tx-12413f:#12413f;--tx-183d35:#183d35;--tx-344334:#344334;--tx-364d41:#364d41;--tx-494638:#494638;--tx-666857:#666857;--tx-704320:#704320;--tx-79321d:#79321d;--tx-8f3825:#8f3825;--tx-fff4d8:#fff4d8}
+:root[data-theme="dark"]{--bg-e2e8de:#191b17;--bg-f1e4c7:#1f190d;--bg-f4e3ce:#201910;--bg-f6dfbd:#221808;--bg-f6dfbd00:#22180800;--bg-f6dfbd66:#22180866;--bg-f6dfbde3:#221808e3;--bg-f7e5c7dd:#21190cdd;--bg-f7e8d0:#201a0f;--bg-fcedd369:#201a0f69;--bg-fcedd39e:#201a0f9e;--bg-fffbebd9:#1e1c16d9;--ln-cdd4c6:#3d4138;--ln-cfc2a7:#4d4432;--ln-deceb5:#493e2e;--ln-dfcfac:#493f27;--ln-fff4d8:#38311f;--sh-6c4d2314:#6c4d2314;--sh-72211125:#72211125;--sh-b28c5f55:#b28c5f55;--tx-12413f:#b4dcd9;--tx-183d35:#bbddd4;--tx-344334:#c5d5c5;--tx-364d41:#bbd1c5;--tx-494638:#cfccbe;--tx-666857:#babcac;--tx-704320:#e9bc9c;--tx-79321d:#fdb5a0;--tx-8f3825:#fea996;--tx-fff4d8:#fff4d8}
+.banner{position:relative;width:100%;max-width:100%;isolation:isolate;overflow:hidden;min-height:320px;aspect-ratio:3.26;background:var(--bg-f7e8d0);border-radius:4px;box-shadow:0 1px 5px var(--sh-6c4d2314),inset 0 0 0 1px var(--sh-b28c5f55)}
+.banner>img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2}
+.banner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg-fcedd39e) 3%,var(--bg-fcedd369) 30%,transparent 55%)}
+.banner .artmark{position:absolute;bottom:12px;right:13px;font-size:11px;padding:2px 6px;background:var(--bg-fffbebd9);border-radius:2px;color:var(--tx-494638)}
+.bannerText{position:absolute;left:6.3%;top:50%;transform:translateY(-46%)}
+.bannerActions{display:flex;align-items:center;gap:26px;margin-top:clamp(22px,2.4vw,36px)}
+.bannerActions .text-btn{color:var(--tx-344334);font-size:15px}
+.bannerActions .btn{min-height:47px;font-weight:550;min-width:158px;font-size:16px;box-shadow:0 3px 6px var(--sh-72211125)}
+.bannerText h1{font:400 clamp(58px,5.75vw,94px)/1.12 var(--pen);letter-spacing:.015em;margin:12px 0 13px -.04em;color:var(--tx-183d35)}
+.bannerText h1 em{display:inline-block;font:400 .25em/1.06 var(--pen);background:var(--red);color:var(--tx-fff4d8);writing-mode:vertical-rl;letter-spacing:.05em;padding:.2em .17em;transform:rotate(3deg);border:1px solid var(--ln-fff4d8);outline:1.6px solid var(--red);border-radius:1px;vertical-align:middle;margin-left:.68em;margin-bottom:.65em}
+.bannerText p{font:550 clamp(16px,1.3vw,20px)/1.6 var(--song);letter-spacing:.12em;color:var(--tx-364d41)}
+.overline{font:650 15px/1.5 var(--song);letter-spacing:.16em;color:var(--tx-8f3825)}
+.overline span{width:32px}
+.openBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding:32px 0 34px;border-bottom:1px solid var(--ln-cfc2a7)}
+.taskLink{display:flex;align-items:center;justify-content:center;gap:5%;position:relative;padding:8px 10px 8px 11px;min-width:0}
+.taskLink:not(:first-child):before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:var(--line)}
+.taskLink .object{width:clamp(70px,7vw,114px);transform:rotate(-3deg);transition:transform .28s}
+.taskLink:hover .object{transform:translateY(-5px) rotate(2deg)}
+.taskLink:hover strong{color:var(--red)}
+.taskLink:hover .icon{transform:translate(1px,-1px)}
+.taskText{display:flex;flex-direction:column;gap:7px;min-width:0}
+.taskText strong{font:720 clamp(21px,1.67vw,27px)/1.4 var(--song);letter-spacing:.055em;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.taskText .icon{color:var(--red);transition:transform .22s}
+.taskText small{color:var(--tx-666857);font-size:clamp(12px,.95vw,15px)}
+.homeSection{padding:34px 0 0}
+.folioGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.folio{overflow:hidden;display:flex;align-items:center;text-align:left;background:var(--bg-f4e3ce);border-radius:4px;border:1px solid var(--ln-deceb5);color:var(--tx-79321d)}
+.folio.f1{background:var(--bg-e2e8de);border-color:var(--ln-cdd4c6);color:var(--tx-12413f)}
+.folio.f2{background:var(--bg-f1e4c7);border-color:var(--ln-dfcfac);color:var(--tx-704320)}
+.folioImg{flex:none;width:47%;padding:12px;mix-blend-mode:multiply;overflow:hidden}
+.folioImg img{width:100%;aspect-ratio:1;object-fit:contain;transition:transform .45s}
+.folio:hover .folioImg img{transform:scale(1.05)}
+.folioDesc{display:flex;flex-direction:column;gap:10px;padding:8px 12px 8px 3%}
+.folioDesc b{font:400 clamp(24px,2.15vw,36px)/1.28 var(--pen);letter-spacing:.07em}
+.folioDesc span{font-size:13px;letter-spacing:.07em;display:flex;align-items:center;gap:9px}
+.folioDesc small{font-size:12px}
+.folio:hover{box-shadow:var(--shadow)}
+.shelf{margin-top:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.shelfItem{padding:14px 0;display:flex;align-items:center;gap:18px;border-top:1px solid var(--line)}
+.shelfItem>button:not(.ib),.shelfItem>div{flex:1;display:grid;gap:5px;text-align:left}
+.shelfItem img{width:72px;border-radius:4px}
+.shelfItem b{font:650 19px/1.4 var(--song)}
+.shelfItem small{color:var(--quiet)}
+.shelfItem:hover{color:var(--red)}
+@media(max-width:1100px){
+ .bannerText{left:5%}.taskLink{gap:10px;padding:6px 12px}.taskText strong{font-size:20px;gap:6px}.taskText small{letter-spacing:0;font-size:12px}.folioGrid{gap:14px}.folioDesc b{letter-spacing:.03em}.taskLink .object{width:35%}
+}
+@media(max-width:920px){
+ .taskLink .object{width:55px}.taskText strong{font-size:19px}.taskText small{max-width:9em}.taskLink{padding:8px}.taskText .icon{display:none}.banner{aspect-ratio:2.6}.folioDesc{padding-left:0}.folioImg{padding:8px}.folioDesc b{font-size:22px}.folioDesc span{font-size:12px}
+}
+@media(max-width:800px){
+ .banner{min-height:285px}.bannerText h1{font-size:clamp(44px,7vw,55px)}.overline{font-size:13px}.bannerText p{font-size:16px;letter-spacing:.04em}.bannerActions{gap:18px}.bannerActions .btn{min-width:auto;font-size:14px;padding:9px 14px;min-height:43px}.bannerActions .text-btn{font-size:14px}.banner>img{object-position:45% 50%}
+ .openBar{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:14px 0}.taskLink{justify-content:flex-start;padding:12px 8%}.taskLink .object{width:31%;max-width:92px}.taskText strong{font-size:22px}.taskText .icon{display:block}.taskLink:nth-child(3):before{display:none}.taskText small{max-width:none}.homeSection{padding-top:24px}.folioGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.folio{flex-direction:column;align-items:stretch}.folioImg{width:100%;padding:14px}.folioDesc{padding:0 6px 14px;text-align:center;gap:5px}.folioDesc span{display:none}.folioDesc small{font-size:11px}
+}
+@media(max-width:590px){
+ .banner{aspect-ratio:auto;min-height:0;height:clamp(300px,89vw,395px)}
+ .bannerText{top:0;left:0;padding:26px 0 0 6%;transform:none}
+ .bannerText h1{font-size:clamp(42px,11vw,57px);margin:10px 0}
+ .bannerText p{font-size:14px;letter-spacing:.065em}
+ .overline{font-size:12px}
+ .overline span{width:20px}
+ .banner>img{object-fit:cover;height:77%;inset:auto 0 0 0;object-position:64% center}
+ .banner:before{background:linear-gradient(180deg,var(--bg-f6dfbd) 23%,var(--bg-f6dfbde3) 31%,var(--bg-f6dfbd00) 65%),linear-gradient(100deg,var(--bg-f7e5c7dd) 0%,var(--bg-f6dfbd66) 47%,transparent 73%)}
+ .bannerActions{gap:16px;margin-top:20px}.bannerActions .text-btn{font-weight:550;gap:2px}.banner .artmark{font-size:10px;bottom:6px;right:6px}
+ .taskLink{padding:13px 5% 13px 1%;gap:8px}.taskLink:nth-child(even){padding-left:8%;padding-right:0}
+ .taskLink .object{width:34%}.taskText strong{font-size:19px;gap:2px}.taskText small{font-size:11px;line-height:1.5;max-width:8.45em}.taskText{gap:3px}.taskText .icon{width:14px;height:14px}
+ .folioGrid{gap:8px}.folioImg{padding:7px}.folioDesc small{display:none}.folioDesc b{font-size:19px}.folioDesc{padding:6px 0 12px}.titleLine{margin-bottom:15px}
+}
+@media(max-width:380px){.bannerText h1{font-size:39px}.taskLink{gap:6px}.taskText strong{font-size:17px}.taskText small{font-size:10px}.folioDesc b{font-size:17px}}
+/* 暗色补丁：底色在暗色下变浅的按钮，文字改深色；印章保持朱红。 */
+html[data-theme="dark"] .bannerText h1 em{background:#a8341f;outline-color:#a8341f}

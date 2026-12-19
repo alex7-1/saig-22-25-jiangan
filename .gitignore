@@ -1,0 +1,8 @@
+node_modules/
+work/cache/
+work/private/
+*.sqlite*
+*.db-*
+*.log
+.env
+.env.*
